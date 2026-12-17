@@ -45,7 +45,9 @@
 
   var lastRailH = 0, desktop = false, built = false, hb = 0, haloTop = 0, haloH = 0;
   var lastT = null, lastO = -1, lastF = -1, raf = 0, buildTimer = 0, lastW = 0;
-  var portraitImg = main.querySelector('.portrait img'), lastPP = -1;
+  var portrait = main.querySelector('.portrait');
+  var portraitImg = portrait && portrait.querySelector('img');
+  var portraitPlayed = false, portraitVisible = false, portraitTimer = 0;
 
   /* מיקום לפי פריסה (offsetTop/Left), לא לפי getBoundingClientRect: אנימציות חשיפה (transform) משנות את ה־rect לפי מקום הגלילה */
   function off(n) { var y = 0, x = 0, e = n; while (e && e !== main) { y += e.offsetTop; x += e.offsetLeft; e = e.offsetParent; } return e === main ? { x: x, y: y } : null; }
@@ -109,30 +111,42 @@
     if (o !== lastO) { lastO = o; rail.style.opacity = o / 20; }
     var f = Math.round(fp * 100);
     if (f !== lastF) { lastF = f; halo.style.opacity = f / 100; }
-    updatePortrait(sy, still);
   }
 
-  /* התמונה של רחל נכנסת למסגרת בגלילה כלפי מטה: --pp=0 מחוץ למסגרת בראש העמוד, 1 בתוכה.
-     בהפחתת תנועה או "עצירת אנימציות" נשארת תמיד בתוך המסגרת (1) בלי תנועה. */
-  function updatePortrait(sy, still) {
+  /* The portrait settles into its frame once it can be seen, not at a fixed document scroll offset. */
+  function syncPortrait() {
     if (!portraitImg) return;
-    var r = Math.round((still ? 1 : clamp(sy / 220)) * 100);
-    if (r !== lastPP) {
-      lastPP = r;
-      portraitImg.style.setProperty('--pp', String(r / 100));
-      if (!portraitImg.classList.contains('portrait-motion-ready')) {
-        void portraitImg.offsetWidth;
-        requestAnimationFrame(function () { portraitImg.classList.add('portrait-motion-ready'); });
-      }
-      /* הילת זהב על המסגרת כשהתמונה משלימה את הכניסה (וכיבוי בגלילה חזרה) */
-      var frame = portraitImg.parentNode;
-      if (frame && frame.classList) frame.classList.toggle('in-frame', r === 100);
+    clearTimeout(portraitTimer);
+    if (reduced || stopped || !window.IntersectionObserver) {
+      portraitImg.style.setProperty('--pp', '1');
+      portrait.classList.add('in-frame');
+      return;
     }
+    if (portraitPlayed) return;
+    portraitImg.style.setProperty('--pp', '0');
+    portrait.classList.remove('in-frame');
+    if (!portraitVisible) return;
+    portraitTimer = setTimeout(function () {
+      if (reduced || stopped || !portraitVisible || document.hidden) return;
+      portraitPlayed = true;
+      portraitImg.classList.add('portrait-motion-ready');
+      portraitImg.style.setProperty('--pp', '1');
+      portrait.classList.add('in-frame');
+    }, 125);
+  }
+  function initPortrait() {
+    syncPortrait();
+    if (!portraitImg || !window.IntersectionObserver) return;
+    new IntersectionObserver(function (entries) {
+      portraitVisible = entries[0].intersectionRatio >= .40;
+      syncPortrait();
+    }, { threshold: .40, rootMargin: '-72px 0px 0px 0px' }).observe(portrait);
+    document.addEventListener('visibilitychange', syncPortrait);
   }
 
   function onScroll() { if (!raf) raf = requestAnimationFrame(update); }
   function scheduleBuild(ms) { if (buildTimer) clearTimeout(buildTimer); buildTimer = setTimeout(function () { requestAnimationFrame(build); }, ms || 120); }
-  function onStopChange() { var s = readStopped(); if (s !== stopped) { stopped = s; lastT = null; lastO = lastF = -1; update(); } }
+  function onStopChange() { var s = readStopped(); if (s !== stopped) { stopped = s; lastT = null; lastO = lastF = -1; syncPortrait(); update(); } }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { scheduleBuild(200); });
@@ -145,11 +159,11 @@
       if (Math.abs(h - lastH) > 2 || w !== lastW) { lastH = h; scheduleBuild(150); }
     }).observe(main);
   }
-  if (mq && mq.addEventListener) mq.addEventListener('change', function () { reduced = mq.matches; lastT = null; lastO = lastF = -1; update(); });
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { reduced = mq.matches; lastT = null; lastO = lastF = -1; syncPortrait(); update(); });
 
   /* חיבור לכפתור "עצירת אנימציות": מעקב אחרי המחלקה ב־<html> (שינוי באותו טאב) ואירוע storage (טאב אחר) */
   stopped = readStopped();
-  updatePortrait(window.scrollY || document.documentElement.scrollTop || 0, reduced || stopped);
+  initPortrait();
   if (window.MutationObserver) new MutationObserver(onStopChange).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('storage', function (e) { if (!e.key || e.key === 'asw-user-settings') onStopChange(); });
 

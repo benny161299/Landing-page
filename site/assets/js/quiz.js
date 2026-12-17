@@ -21,7 +21,7 @@
       el('a', {
         class: 'btn btn-primary',
         href: 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waMsg),
-        'aria-label': 'פתיחת וואטסאפ (נפתח בחלון חדש)', target: '_blank',
+        'aria-label': 'שלחו לי את התשובות בוואטסאפ (נפתח בחלון חדש)', target: '_blank',
         rel: 'noopener',
         text: 'שלחו לי את התשובות בוואטסאפ'
       }),

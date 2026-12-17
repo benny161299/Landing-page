@@ -1638,12 +1638,9 @@ html[data-asw-dismissed="true"] .asw-widget, html[data-asw-dismissed="true"] .as
 .hero-stack .portrait { width: clamp(206px, 62vw, 305px); margin: clamp(10px, 2vw, 20px) 0 0; inset-inline-start: -8px; inset-block-start: 12px; }
 .hero-stack .sub { max-width: 56ch; margin: 0 auto; }
 .hero-stack .cta-row { justify-content: center; margin-top: 20px; }
-/* Open life-event timeline; the desktop view shows all four destinations in a two-column grid. */
+/* Independent life-event links; desktop shows all four in a two-column grid. */
 .aud-intro { color: var(--muted); }
 .aud { --aud-mark-size: 36px; position: relative; display: grid; gap: 27px; margin-top: 29px; }
-.aud::before, .aud::after { content: ''; position: absolute; inset-block: 18px 0; inset-inline-start: 17px; width: 2px; pointer-events: none; }
-.aud::before { background: linear-gradient(var(--field-line) 83%, transparent); opacity: .55; }
-.aud::after { background: var(--brass); transform-origin: center top; transform: scaleY(var(--aud-progress, 0)); }
 @media (max-width: 839px) { body:has(#who[data-life-in-view]) .sl-rail { visibility: hidden; } }
 .aud-route { position: relative; z-index: 1; display: grid; grid-template-columns: var(--aud-mark-size) minmax(0, 1fr); gap: 12px; align-items: start; min-height: 44px; color: var(--ink); text-decoration: none; scroll-margin-top: 12px; }
 .aud-mark { display: grid; place-items: center; width: var(--aud-mark-size); height: var(--aud-mark-size); background: var(--bg); border: 1px solid var(--line); border-radius: 50%; }
@@ -1652,19 +1649,19 @@ html[data-asw-dismissed="true"] .asw-widget, html[data-asw-dismissed="true"] .as
 .aud-copy h3 { margin-block: 3px 6px; font-size: clamp(1.22rem, 2.2vw, 1.5rem); line-height: 1.3; }
 .aud-copy p { max-width: 48ch; margin: 0; color: var(--muted); font-size: 1rem; }
 .aud-action { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--brass); font-weight: 600; }
-.aud-action span { display: inline-block; transition: transform .18s ease; }
+.aud-action span { display: inline-block; }
 .aud-route:hover .aud-action, .aud-route:focus-visible .aud-action { text-decoration: underline; text-underline-offset: .22em; }
 .aud-lit .aud-mark, .aud-route:hover .aud-mark, .aud-route:focus-visible .aud-mark { border-color: var(--brass); }
 @media (prefers-reduced-motion: no-preference) {
   html:not(.asw-stop-animations) .aud-lit .aud-trace { animation: aud-draw .64s ease-out both; }
-  html:not(.asw-stop-animations) .aud-route:hover .aud-action span, html:not(.asw-stop-animations) .aud-route:focus-visible .aud-action span { transform: translateX(-3px); }
+  html:not(.asw-stop-animations) .aud-nudge .aud-action span,
+  html:not(.asw-stop-animations) .aud-action:hover span,
+  html:not(.asw-stop-animations) .aud-route:focus-visible .aud-action span { animation: aud-hop .42s ease-out both; }
 }
+@keyframes aud-hop { 35% { transform: translate(-4px, -3px); } }
 @keyframes aud-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
-html.asw-stop-animations .aud::after { display: none; }
-@media (prefers-reduced-motion: reduce) { .aud::after { display: none; } }
 @media (min-width: 840px) {
   .aud { --aud-mark-size: 44px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 54px; margin-top: 34px; }
-  .aud::before, .aud::after { display: none; }
   .aud-route { grid-template-columns: minmax(0,1fr); gap: 7px; padding-block: 14px 4px; border-top: 1px solid var(--line); }
   .aud-mark { place-items: start; border: 0; border-radius: 0; background: transparent; }
   .aud-mark svg { width: 36px; height: 36px; }

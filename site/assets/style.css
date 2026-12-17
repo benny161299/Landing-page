@@ -1635,3 +1635,81 @@ html.asw-stop-animations *, html.asw-stop-animations *::before, html.asw-stop-an
 .portrait img:not(.portrait-motion-ready) { transition: none; }
 .qc-hide-btn { font: inherit; padding: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--field-line); border-radius: 8px; cursor: pointer; }
 html[data-asw-dismissed="true"] .asw-widget, html[data-asw-dismissed="true"] .asw-menu-btn, html[data-asw-dismissed="true"] #asw-menu-btn { display: block !important; }
+
+/* Homepage hero and life-stage links */
+.hero-ordered { padding-block: clamp(24px, 4vw, 50px) clamp(32px, 4vw, 54px); }
+.hero-stack { display: grid; justify-items: center; text-align: center; gap: clamp(22px, 3vw, 31px); }
+.hero .hero-stack h1 { max-width: 31ch; margin-inline: auto; text-wrap: balance; font-size: clamp(1.45rem, 4.4vw, 3.35rem); }
+.hero-stack .portrait { width: clamp(138px, 20vw, 208px); margin: 0; inset-inline-start: -8px; }
+.hero-stack .sub { max-width: 56ch; margin: 0 auto; }
+.hero-stack .cta-row { justify-content: center; margin-top: 20px; }
+.aud-intro { color: var(--muted); }
+.aud-route { color: var(--ink); text-decoration: none; padding-inline: 16px; }
+.aud-route:hover, .aud-route:focus-visible { background: var(--surface); }
+.aud-route:focus-visible { outline-offset: -3px; }
+.aud-action { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--c1); font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
+
+/* In-page navigation keeps all headings and article copy in the HTML. */
+.prose .chapter-links { margin-block: 0 34px; padding: 10px 16px; border: 1px solid var(--line); border-inline-start: 3px solid var(--brass); border-radius: 8px; background: var(--surface); }
+.prose .chapter-links p { margin: 0; font-weight: 600; }
+.prose .chapter-links ul { display: flex; flex-wrap: wrap; column-gap: 20px; list-style: none; margin: 0; padding: 0; }
+.prose .chapter-links li { margin: 0; }
+.chapter-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; }
+.chapter-target { scroll-margin-top: 12px; }
+
+/* Pension prep checklist, no form or saved data. */
+.prep-check { margin-block: 0 18px; padding: 10px 16px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.prose .prep-count { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; margin: 0 0 4px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.prep-check:not(.prep-ready) .prep-count { visibility: hidden; }
+.prep-meter { display: flex; gap: 4px; }
+.prep-meter i { display: block; width: 17px; height: 4px; border-radius: 4px; background: var(--line); }
+.prep-meter .filled { background: var(--brass); }
+.prep-check label { display: flex; align-items: start; gap: 8px; padding-block: 9px; min-height: 44px; border-top: 1px solid var(--line); cursor: pointer; }
+.prep-check input { flex: 0 0 auto; width: 19px; height: 19px; margin: .23em 0 0; accent-color: var(--c1); }
+.prep-check label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.prep-check input:focus-visible { outline: none; }
+.prose .prep-note { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
+
+/* An illustrated report, made of selectable HTML text instead of an image. */
+.pension-sample { margin: 0 0 24px; padding: clamp(12px, 2.5vw, 24px); border: 1px solid var(--line); border-top: 3px solid var(--brass); border-radius: 8px; background: var(--surface); }
+.pension-sample figcaption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: 12px; font-family: var(--serif); font-size: 1.3rem; }
+.pension-sample figcaption small { color: var(--muted); font-family: var(--sans); font-size: .8rem; }
+.prose .sample-help { margin: 4px 0 12px; color: var(--muted); font-size: .92rem; }
+.sample-fields details { border-top: 1px solid var(--line); }
+.sample-fields details:last-of-type { border-bottom: 1px solid var(--line); }
+.sample-fields summary { display: grid; align-items: center; grid-template-columns: auto minmax(0, 1fr) auto; justify-items: start; gap: 8px; min-height: 44px; padding: 7px 4px; cursor: pointer; font-size: .96rem; }
+.sample-fields summary:hover, .sample-fields details[open] summary { background: var(--bg); }
+.sample-fields summary::-webkit-details-marker { display: none; }
+.sample-fields summary::marker { content: ''; }
+.sample-fields bdi { font-variant-numeric: tabular-nums; font-size: .86rem; }
+.sample-pin { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--brass); font-size: .79rem; font-weight: 600; }
+.sample-fields details[open] .sample-pin { background: var(--brass-fill); color: var(--on-brass); }
+.prose .sample-fields details p { margin: 0; padding: 8px 36px 12px 8px; color: var(--muted); font-size: .92rem; }
+
+/* Optional second retirement age uses the existing estimate and chart inputs. */
+.retire-compare { margin-top: 12px; font-size: .93rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.retire-compare summary { min-height: 44px; padding: 9px 12px; cursor: pointer; font-weight: 600; }
+.retire-compare summary::marker { color: var(--brass); }
+.retire-compare-body { padding: 0 12px 10px; }
+.retire-compare .hint { color: var(--muted); margin: 0 0 8px; }
+.retire-compare label { display: block; margin-bottom: 3px; }
+.retire-compare select { min-height: 44px; max-width: 100%; padding: 4px 8px; color: var(--ink); background: var(--surface); border: 1px solid var(--field-line); border-radius: 5px; font: inherit; }
+.retire-scenarios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.retire-scenarios .out { padding: 8px 0; border-block: 1px solid var(--line); }
+.retire-scenarios .out + .out { border-inline-start: 1px solid var(--line); padding-inline-start: 12px; }
+.retire-scenarios .out .k span { display: block; }
+.retire-scenarios .out .v { font-size: clamp(1.15rem, 3.5vw, 1.75rem); overflow-wrap: anywhere; }
+
+/* A fixed line for the hero's typed phrase, with the original headline in HTML. */
+.hero-type { display: grid; grid-template: 'word' auto / minmax(0, 1fr); color: var(--brass); }
+.hero-type-static, .hero-type-overlay { grid-area: word; }
+.hero-type-overlay { display: none; }
+.hero-type.is-typing .hero-type-static { visibility: hidden; }
+.hero-type.is-typing .hero-type-overlay { display: block; }
+.hero-type-overlay i { display: inline-block; width: 2px; height: .82em; background: var(--brass); margin-inline-start: .12em; vertical-align: -.04em; }
+html.asw-stop-animations .hero-type .hero-type-static { visibility: visible; }
+html.asw-stop-animations .hero-type .hero-type-overlay { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-type.is-typing .hero-type-static { visibility: visible; }
+  .hero-type.is-typing .hero-type-overlay { display: none; }
+}

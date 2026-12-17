@@ -32,6 +32,21 @@
     <div class="calc-results" data-calc-results>
       <div class="outs"><div class="out big"><div class="k">קצבה חודשית משוערת</div><div class="v" data-o="pension">–</div></div><div class="out"><div class="k">צבירה צפויה בפרישה</div><div class="v" data-o="cap">–</div></div><div class="out"><div class="k">סך ההפקדות</div><div class="v" data-o="put">–</div></div><div class="out"><div class="k">רווח מצטבר</div><div class="v" data-o="gain">–</div></div></div>
       <p class="verdict" data-o="verdict">–</p>
+      <details class="retire-compare" data-retire-compare>
+        <summary>מה אם אפרוש בגיל אחר?</summary>
+        <div class="retire-compare-body">
+          <p class="hint" id="pe-compare-hint">להמחשה בלבד. אותה צבירה התחלתית ואותם ערכי הפקדה חודשית, תשואה ומקדם בשני החישובים. בפועל, שינוי בגיל הפרישה עשוי לשנות גם את המקדם ואת הקצבה.</p>
+          <label for="pe-compare-age">גיל נוסף להשוואה</label>
+          <select id="pe-compare-age" aria-describedby="pe-compare-hint" disabled>
+            <option value="">בחרו גיל להשוואה</option>
+          </select>
+          <div class="retire-scenarios" role="status" aria-atomic="true">
+            <div class="out"><div class="k">קצבה חודשית <span data-retire-base-label>גיל שהוזן</span></div><div class="v" data-retire-base>–</div></div>
+            <div class="out"><div class="k">קצבה חודשית <span data-retire-alt-label>גיל נוסף</span></div><div class="v" data-retire-alt>–</div></div>
+          </div>
+          <noscript><p>להפעלת ההשוואה נדרש JavaScript.</p></noscript>
+        </div>
+      </details>
       <h3 style="margin-top:22px;font-size:1.05rem">גידול הצבירה עד הפרישה</h3><svg class="chart" role="img" aria-label="גרף" focusable="false"></svg><ul class="legend"><li><i style="background:var(--c1)"></i>צבירה צפויה</li></ul>
     </div>
     <div class="calc-error-box" data-calc-error role="alert" aria-live="assertive" hidden>

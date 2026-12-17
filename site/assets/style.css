@@ -1440,6 +1440,29 @@ html[data-asw-dismissed="true"] #asw-menu-btn {
 .svc-group .svc { margin-top: 0; border-bottom: 0; }
 @media (max-width: 860px) { .svc-group { padding: 16px 18px 4px; } }
 
+/* Services: decorative paint only, with the existing content and hit targets in place. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.asw-stop-animations) #services .svc-cat[data-svc-entrance]::before {
+    transform-origin: right center;
+    animation: svc-mark-in .36s cubic-bezier(.23,1,.32,1) backwards;
+  }
+  html:not(.asw-stop-animations) #services .svc > a[data-svc-entrance]:not(:focus-visible) {
+    --svc-rise: 8px;
+    animation: svc-row-in .28s cubic-bezier(.23,1,.32,1) backwards;
+  }
+  html:not(.asw-stop-animations) #services .svc > a[data-svc-entrance]:nth-child(2):not(:focus-visible) {
+    --svc-rise: 6px;
+    animation-delay: .06s;
+  }
+  html:not(.asw-stop-animations) #services .svc > a[data-svc-entrance]:nth-child(3):not(:focus-visible) {
+    --svc-rise: 4px;
+    animation-delay: .10s;
+  }
+}
+@keyframes svc-mark-in { from { transform: scaleX(.18); } to { transform: scaleX(1); } }
+@keyframes svc-row-in { from { transform: translateY(var(--svc-rise)); } to { transform: translateY(0); } }
+
+
 /* Homepage tools band icons */
 .tools-h2 svg { display: inline-block; vertical-align: -9px; margin-inline-end: 10px; color: var(--brass-fill); }
 .tile-ico { display: block; color: var(--brass-fill); margin-bottom: 14px; }

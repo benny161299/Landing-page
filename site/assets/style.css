@@ -187,10 +187,10 @@ p { margin: 0; }
   background: var(--arch-bg);
   border-radius: 999px 999px 0 0;
   box-shadow: 0 10px 28px rgba(20, 57, 61, 0.1);
-  /* כניסה למסגרת בגלילה: --pp=1 בתוך המסגרת (ברירת מחדל), 0 מחוץ לה; scroll-line.js מעדכן */
+  /* Portrait starts in the frame unless the visible entrance is enabled. */
   transform: translate(calc(var(--pp, 1) * -18px), calc(var(--pp, 1) * -14px));
-  transition: transform .45s cubic-bezier(0.25, 1, 0.5, 1),
-              box-shadow .45s ease;
+  transition: transform .62s cubic-bezier(0.25, 1, 0.5, 1),
+              box-shadow .62s ease;
 }
 .portrait:hover::before,
 .portrait.in-frame::before {

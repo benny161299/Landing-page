@@ -47,7 +47,7 @@
   var lastT = null, lastO = -1, lastF = -1, raf = 0, buildTimer = 0, lastW = 0;
   var portrait = main.querySelector('.portrait');
   var portraitImg = portrait && portrait.querySelector('img');
-  var portraitPlayed = false, portraitVisible = false, portraitTimer = 0;
+  var portraitPlayed = false, portraitVisible = false, portraitReady = false, portraitTimer = 0;
 
   /* מיקום לפי פריסה (offsetTop/Left), לא לפי getBoundingClientRect: אנימציות חשיפה (transform) משנות את ה־rect לפי מקום הגלילה */
   function off(n) { var y = 0, x = 0, e = n; while (e && e !== main) { y += e.offsetTop; x += e.offsetLeft; e = e.offsetParent; } return e === main ? { x: x, y: y } : null; }
@@ -113,7 +113,7 @@
     if (f !== lastF) { lastF = f; halo.style.opacity = f / 100; }
   }
 
-  /* The portrait settles into its frame once it can be seen, not at a fixed document scroll offset. */
+  /* Give the loaded, visible portrait a moment before playing the frame entrance. */
   function syncPortrait() {
     if (!portraitImg) return;
     clearTimeout(portraitTimer);
@@ -125,18 +125,30 @@
     if (portraitPlayed) return;
     portraitImg.style.setProperty('--pp', '0');
     portrait.classList.remove('in-frame');
-    if (!portraitVisible) return;
+    if (!portraitReady || !portraitVisible || document.hidden) return;
+    var delay = window.scrollY < 24 ? 800 : 160;
     portraitTimer = setTimeout(function () {
       if (reduced || stopped || !portraitVisible || document.hidden) return;
       portraitPlayed = true;
       portraitImg.classList.add('portrait-motion-ready');
       portraitImg.style.setProperty('--pp', '1');
       portrait.classList.add('in-frame');
-    }, 125);
+    }, delay);
   }
   function initPortrait() {
     syncPortrait();
     if (!portraitImg || !window.IntersectionObserver) return;
+    function markPortraitReady() {
+      if (portraitReady) return;
+      portraitReady = true;
+      syncPortrait();
+    }
+    if (portraitImg.decode) portraitImg.decode().then(markPortraitReady, markPortraitReady);
+    else if (portraitImg.complete) markPortraitReady();
+    else {
+      portraitImg.addEventListener('load', markPortraitReady, { once: true });
+      portraitImg.addEventListener('error', markPortraitReady, { once: true });
+    }
     new IntersectionObserver(function (entries) {
       portraitVisible = entries[0].intersectionRatio >= .40;
       syncPortrait();

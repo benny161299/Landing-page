@@ -138,6 +138,7 @@
     const select = $('select', block), base = $('[data-retire-base]', block), alt = $('[data-retire-alt]', block);
     const baseLabel = $('[data-retire-base-label]', block), altLabel = $('[data-retire-alt-label]', block);
     const retirementInput = $('#pe-retire', root);
+    const ageLabel = new Intl.NumberFormat('he-IL', { maximumFractionDigits: 20 });
     let current = null;
     let allowed = '';
 
@@ -147,7 +148,7 @@
     function render() {
       if (!current || !block.open) return;
       const chosen = Number(select.value);
-      write(baseLabel, 'גיל ' + nf.format(current.retire));
+      write(baseLabel, 'גיל ' + ageLabel.format(current.retire));
       write(base, ils(estimatePension(current, current.retire).pension));
       write(altLabel, chosen ? 'גיל ' + nf.format(chosen) : 'גיל נוסף');
       write(alt, chosen ? ils(estimatePension(current, chosen).pension) : '–');

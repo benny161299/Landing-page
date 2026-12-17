@@ -1683,8 +1683,10 @@ html[data-asw-dismissed="true"] .asw-widget, html[data-asw-dismissed="true"] .as
 .prep-meter .filled { background: var(--brass); }
 .prep-check label { display: flex; align-items: start; gap: 8px; padding-block: 9px; min-height: 44px; border-top: 1px solid var(--line); cursor: pointer; }
 .prep-check input { flex: 0 0 auto; width: 19px; height: 19px; margin: .23em 0 0; accent-color: var(--c1); }
-.prep-check label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-.prep-check input:focus-visible { outline: none; }
+@supports selector(label:has(input:focus-visible)) {
+  .prep-check label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .prep-check input:focus-visible { outline: none; }
+}
 .prose .prep-note { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
 
 /* An illustrated report, made of selectable HTML text instead of an image. */

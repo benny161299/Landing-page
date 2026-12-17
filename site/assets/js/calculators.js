@@ -123,6 +123,58 @@
     }
     return { final: b, put, s, d };
   }
+  // Use the same estimate for both ages, holding all other input values fixed.
+  function estimatePension(v, retire) {
+    const yrs = retire - v.age, n = yrs * 12, i = Math.pow(1 + v.y / 100, 1 / 12) - 1;
+    const ann = i > 0 ? (Math.pow(1 + i, n) - 1) / i : n;
+    const cap = v.bal * Math.pow(1 + i, n) + v.dep * ann;
+    const put = v.bal + v.dep * n;
+    return { yrs, cap, put, pension: cap / v.coef };
+  }
+
+  function initRetirementComparison(root) {
+    const block = $('[data-retire-compare]', root);
+    if (!block) return null;
+    const select = $('select', block), base = $('[data-retire-base]', block), alt = $('[data-retire-alt]', block);
+    const baseLabel = $('[data-retire-base-label]', block), altLabel = $('[data-retire-alt-label]', block);
+    const retirementInput = $('#pe-retire', root);
+    const ageLabel = new Intl.NumberFormat('he-IL', { maximumFractionDigits: 20 });
+    let current = null;
+    let allowed = '';
+
+    function write(node, text) {
+      if (node.textContent !== text) node.textContent = text;
+    }
+    function render() {
+      if (!current || !block.open) return;
+      const chosen = Number(select.value);
+      write(baseLabel, 'גיל ' + ageLabel.format(current.retire));
+      write(base, ils(estimatePension(current, current.retire).pension));
+      write(altLabel, chosen ? 'גיל ' + nf.format(chosen) : 'גיל נוסף');
+      write(alt, chosen ? ils(estimatePension(current, chosen).pension) : '–');
+    }
+    select.addEventListener('change', render);
+    block.addEventListener('toggle', render);
+    return (values) => {
+      current = values;
+      select.disabled = !current;
+      if (!current) return;
+      const min = Math.max(+retirementInput.min, Math.floor(current.age) + 1);
+      const max = +retirementInput.max;
+      const key = `${min}:${max}:${current.retire}`;
+      if (key !== allowed) {
+        allowed = key;
+        const previous = select.value;
+        select.options.length = 1;
+        for (let age = min; age <= max; age++) {
+          if (age !== current.retire) select.add(new Option(nf.format(age), String(age)));
+        }
+        if ([...select.options].some(option => option.value === previous)) select.value = previous;
+      }
+      render();
+    };
+  }
+
   const C1 = 'var(--c1)', C2 = 'var(--c2)';
   /* תקרות שנת מס 2026 (מקור: לוח העזר של רשות המסים). מתעדכן מדי שנה. */
   const SF_SAL_CAP = 15712; // תקרת שכר חודשי להטבת קרן השתלמות לשכיר
@@ -174,11 +226,7 @@
     },
     pension(o, v) {
       if (v.retire <= v.age) { return ''; }
-      const yrs = v.retire - v.age, n = yrs * 12, i = Math.pow(1 + v.y / 100, 1 / 12) - 1;
-      const ann = i > 0 ? (Math.pow(1 + i, n) - 1) / i : n;
-      const cap = v.bal * Math.pow(1 + i, n) + v.dep * ann;
-      const put = v.bal + v.dep * n;
-      const pension = cap / v.coef;
+      const { yrs, cap, put, pension } = estimatePension(v, v.retire);
       o.num('cap', cap, ils); o.num('pension', pension, ils);
       o.num('put', put, ils); o.num('gain', cap - put, ils);
       const t = 'בהנחות שהוזנו, בגיל ' + nf.format(v.retire) + ' הצבירה הצפויה היא כ־' + ils(cap) +
@@ -283,6 +331,7 @@
 
   $$('[data-calc]').forEach((root) => {
     const type = root.getAttribute('data-calc'), els = {};
+    const compareRetirement = type === 'pension' ? initRetirementComparison(root) : null;
     let timer;
     const sum = $('[data-sum]', root), svg = $('svg.chart', root);
     let resultsWrap = $('[data-calc-results]', root);
@@ -475,11 +524,13 @@
     function run() {
       const res = vals();
       if (res.hasErr) {
+        if (compareRetirement) compareRetirement(null);
         showError(res.errMsg || 'נא להזין ערכים תקינים בכל השדות לצפייה בתוצאות.');
         return;
       }
       showResults();
       const s = CALC[type](api, res.v);
+      if (compareRetirement) compareRetirement(res.v);
       clearTimeout(timer);
       if (svg && s) svg.setAttribute('aria-label', s);
       if (sum && s) timer = setTimeout(() => { sum.textContent = s; }, 800);

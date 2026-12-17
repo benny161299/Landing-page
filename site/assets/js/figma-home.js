@@ -16,25 +16,20 @@
   const heroControls = hero.querySelector('.fh-hero-controls');
   const phrases = Array.from(hero.querySelectorAll('.fh-phrases > span'));
   const phrasesControls = Array.from(heroControls.querySelectorAll('[data-phrase]'));
-  const heroPause = heroControls.querySelector('[data-hero-pause]');
-  let currentPhrase = 0, heroVisible = false, paused = false, heroTimer = 0;
+  let heroVisible = false, phraseChanged = false, heroTimer = 0;
   function showPhrase(index) {
-    currentPhrase = index;
     phrases.forEach((phrase, i) => phrase.dataset.active = String(i === index));
     phrasesControls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
   }
   function syncHero() {
     clearTimeout(heroTimer);
     const still = motionOff();
-    heroPause.hidden = still || !window.IntersectionObserver;
-    heroPause.setAttribute('aria-label', paused ? 'הפעלת החלפת הכותרת' : 'השהיית החלפת הכותרת');
-    heroPause.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
-    if (still || !heroVisible || paused || document.hidden) return;
-    heroTimer = setTimeout(() => { showPhrase((currentPhrase + 1) % phrases.length); syncHero(); }, 4200);
+    if (still || !heroVisible || phraseChanged || document.hidden) return;
+    // One automatic change; the three selectors still work without an autoplay control.
+    heroTimer = setTimeout(() => { phraseChanged = true; showPhrase(1); }, 4200);
   }
   heroControls.hidden = false;
-  phrasesControls.forEach((button, index) => button.addEventListener('click', () => { paused = true; showPhrase(index); syncHero(); }));
-  heroPause.addEventListener('click', () => { paused = !paused; syncHero(); });
+  phrasesControls.forEach((button, index) => button.addEventListener('click', () => { phraseChanged = true; showPhrase(index); syncHero(); }));
   if (window.IntersectionObserver) {
     new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; syncHero(); }).observe(hero.querySelector('h1'));
   }
@@ -51,21 +46,37 @@
   root.querySelector('.fh-life-controls').hidden = false;
   lifeButtons.forEach((button, index) => button.addEventListener('click', () => chooseLife(index)));
 
-  const reviewGroup = root.querySelector('.fh-review-items');
-  const reviewItems = Array.from(reviewGroup.children);
-  const reviewCounter = root.querySelector('[data-fh-review-count]');
-  let review = 0;
-  function showReview() {
-    reviewItems.forEach((item, index) => item.hidden = index !== review);
-    reviewCounter.textContent = `${review + 1} מתוך ${reviewItems.length}`;
+  const portrait = root.querySelector('.fh-portrait');
+  const photo = portrait.querySelector('img');
+  let photoVisible = false, photoReady = false, photoDone = false, photoTimer = 0;
+  function syncPhoto() {
+    clearTimeout(photoTimer);
+    if (motionOff() || !window.IntersectionObserver) {
+      delete portrait.dataset.fhWaiting;
+      if (motionOff()) photoDone = true;
+      return;
+    }
+    if (photoDone) return;
+    portrait.dataset.fhWaiting = '';
+    if (!photoReady || !photoVisible || document.hidden) return;
+    photoTimer = setTimeout(() => {
+      if (!photoVisible || motionOff() || document.hidden) return;
+      photoDone = true;
+      portrait.dataset.fhEntered = '';
+      delete portrait.dataset.fhWaiting;
+    }, window.scrollY < 24 ? 800 : 230);
   }
-  reviewGroup.dataset.fhEnhanced = '';
-  root.querySelector('.fh-review-controls').hidden = false;
-  root.querySelectorAll('[data-fh-review]').forEach(button => button.addEventListener('click', () => {
-    review = (review + Number(button.dataset.fhReview) + reviewItems.length) % reviewItems.length;
-    showReview();
-  }));
-  showReview();
+  function photoLoaded() { photoReady = true; syncPhoto(); }
+  if (window.IntersectionObserver) {
+    if (photo.decode) photo.decode().then(photoLoaded, photoLoaded);
+    else if (photo.complete) photoLoaded();
+    else photo.addEventListener('load', photoLoaded, { once: true });
+    new IntersectionObserver(([entry]) => {
+      photoVisible = entry.isIntersecting && entry.intersectionRatio >= .4;
+      syncPhoto();
+    }, { threshold: .4, rootMargin: '-72px 0px 0px' }).observe(portrait);
+  }
+  syncPhoto();
 
   const thread = root.querySelector('[data-fh-thread]');
   const threadStart = root.querySelector('[data-fh-thread-start]');
@@ -104,13 +115,16 @@
     }
     const reading = height * .59, rect = steps.getBoundingClientRect();
     const process = still ? 1 : clamp((reading - rect.top) / Math.max(1, rect.height));
-    const pending = stepItems.map(step => !still && step.getBoundingClientRect().top + 49 > reading);
+    const rings = stepItems.map(step => still ? 1 : clamp((reading - step.getBoundingClientRect().top - 43) / 76));
     steps.style.setProperty('--fh-process-progress', String(process));
-    stepItems.forEach((step, i) => step.toggleAttribute('data-fh-future', pending[i]));
+    stepItems.forEach((step, i) => {
+      step.toggleAttribute('data-fh-future', rings[i] === 0);
+      step.style.setProperty('--fh-step-progress', String(rings[i]));
+    });
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
   function remeasure() { needsMeasure = true; schedule(); }
-  function syncMotion() { syncHero(); remeasure(); }
+  function syncMotion() { syncHero(); syncPhoto(); remeasure(); }
   window.addEventListener('resize', remeasure);
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('storage', event => { if (!event.key || event.key === 'asw-user-settings') syncMotion(); });

@@ -207,7 +207,12 @@
     },
     self(o, v) {
       if (v.retire <= v.age) { return ''; }
-      const { yrs, cap, put, pension } = estimatePension(v, v.retire);
+      const yrs = v.retire - v.age, n = yrs * 12, i = Math.pow(1 + v.y / 100, 1 / 12) - 1;
+      const ann = i > 0 ? (Math.pow(1 + i, n) - 1) / i : n;
+      const cap = v.bal * Math.pow(1 + i, n) + v.dep * ann;
+      const pension = cap / v.coef, target = v.income * v.target / 100, have = pension + v.ni;
+      const gap = Math.max(0, target - have), extra = gap * v.coef / ann;
+      const cur = simGrow(v.bal, v.dep, v.y, yrs), alt = simGrow(v.bal, v.dep + extra, v.y, yrs);
       o.num('cap', cap, ils); o.num('pension', pension, ils); o.num('target', target, ils);
       o.num('gap', gap, ils); o.num('extra', extra, ils);
       o.cls('gap', gap > 0 ? 'neg' : 'pos');
@@ -220,11 +225,7 @@
     },
     pension(o, v) {
       if (v.retire <= v.age) { return ''; }
-      const yrs = v.retire - v.age, n = yrs * 12, i = Math.pow(1 + v.y / 100, 1 / 12) - 1;
-      const ann = i > 0 ? (Math.pow(1 + i, n) - 1) / i : n;
-      const cap = v.bal * Math.pow(1 + i, n) + v.dep * ann;
-      const put = v.bal + v.dep * n;
-      const pension = cap / v.coef;
+      const { yrs, cap, put, pension } = estimatePension(v, v.retire);
       o.num('cap', cap, ils); o.num('pension', pension, ils);
       o.num('put', put, ils); o.num('gain', cap - put, ils);
       const t = 'בהנחות שהוזנו, בגיל ' + nf.format(v.retire) + ' הצבירה הצפויה היא כ־' + ils(cap) +

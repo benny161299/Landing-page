@@ -3,11 +3,7 @@
   'use strict';
   const list = document.querySelector('[data-life-routes]');
   if (!list || !window.IntersectionObserver) return;
-  const section = list.closest('#who');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (section) new IntersectionObserver(([entry]) => {
-    section.toggleAttribute('data-life-in-view', entry.isIntersecting);
-  }, { rootMargin: '-72px 0px 0px' }).observe(section);
 
   const inView = new IntersectionObserver(entries => {
     if (reduce.matches || document.documentElement.classList.contains('asw-stop-animations')) return;

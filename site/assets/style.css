@@ -1641,7 +1641,6 @@ html[data-asw-dismissed="true"] .asw-widget, html[data-asw-dismissed="true"] .as
 /* Independent life-event links; desktop shows all four in a two-column grid. */
 .aud-intro { color: var(--muted); }
 .aud { --aud-mark-size: 36px; position: relative; display: grid; gap: 27px; margin-top: 29px; }
-@media (max-width: 839px) { body:has(#who[data-life-in-view]) .sl-rail { visibility: hidden; } }
 .aud-route { position: relative; z-index: 1; display: grid; grid-template-columns: var(--aud-mark-size) minmax(0, 1fr); gap: 12px; align-items: start; min-height: 44px; color: var(--ink); text-decoration: none; scroll-margin-top: 12px; }
 .aud-mark { display: grid; place-items: center; width: var(--aud-mark-size); height: var(--aud-mark-size); background: var(--bg); border: 1px solid var(--line); border-radius: 50%; }
 .aud-mark svg { width: 24px; height: 24px; }

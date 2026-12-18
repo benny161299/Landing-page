@@ -14,14 +14,7 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
 .figma-home .fh-hero h1 { font-size: clamp(2.65rem,6.4vw,5.5rem); line-height: .99; margin: 0; }
 .fh-phrases { display: grid; grid-template-columns: minmax(0,1fr); color: var(--fh-gold); margin-block-start: 5px; }
 .fh-phrases > span { grid-area: 1 / 1; opacity: 0; visibility: hidden; }
-.fh-phrases > span[data-active="true"] { opacity: 1; visibility: visible; }
-.fh-hero-controls { display: flex; align-items: center; min-height: 48px; gap: 0; color: var(--fh-gold); }
-.fh-hero-controls[hidden] { display: flex; visibility: hidden; }
-.fh-hero-controls button { font: inherit; color: inherit; background: transparent; border: 0; min-height: 44px; min-width: 44px; border-radius: 5px; cursor: pointer; }
-.fh-hero-controls button > span { display: block; margin-inline: auto; }
-.fh-hero-controls button[data-phrase] > span { width: 18px; height: 2px; border-radius: 4px; background: currentColor; opacity: .48; }
-.fh-hero-controls button[aria-pressed="true"] > span { width: 30px; opacity: 1; }
-.fh-hero-controls button:hover { background: #fff1; }
+.fh-phrases > span[data-active] { opacity: 1; visibility: visible; }
 .figma-home .fh-hero .sub { margin-top: 8px; max-width: 48ch; line-height: 1.75; font-size: clamp(1rem,1.55vw,1.2rem); color: var(--fh-paper); }
 .figma-home .fh-hero .sub b { color: inherit; }
 .figma-home .fh-hero .cta-row { margin-top: 24px; }
@@ -33,22 +26,16 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
 .fh-portrait { position: relative; margin: 6px auto 22px; width: min(87%,365px); aspect-ratio: .88; }
 .fh-portrait > img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; border-radius: 49% 49% 0 0 / 42% 42% 0 0; background: var(--arch-bg); }
 .fh-portrait > svg { position: absolute; z-index: 1; pointer-events: none; width: calc(100% + 32px); height: calc(100% + 30px); inset: -13px -16px auto; overflow: visible; fill: none; stroke: var(--fh-gold); stroke-width: 1.1; }
-.fh-thread { position: absolute; inset: 0 0 auto; width: 100%; height: 0; pointer-events: none; z-index: 2; display: none; overflow: visible; }
-.fh-thread[data-ready] { display: block; height: var(--fh-thread-height); }
-.fh-thread path { stroke: var(--fh-gold); stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: var(--fh-thread-offset,0); }
-.fh-thread circle { fill: #ebba67; opacity: 0; }
-.fh-thread rect { fill: var(--bg); stroke: var(--fh-look); stroke-width: 1.4; opacity: 0; }
-.fh-thread-end { height: 1px; display: block; margin-block: 18px 26px; }
 .figma-home .trust { position: relative; background: var(--bg); }
 .fh-chapter::before { content: ""; width: 21px; height: 1px; background: currentColor; }
 .fh-chapter { display: flex; align-items: center; gap: 11px; font-size: .88rem; color: var(--fh-look); font-weight: 700; margin: 0 0 13px; }
 .fh-section-lead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 26px; }
 .fh-section-lead > p { max-width: 34ch; color: var(--muted); }
-.fh-services-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 13px; }
-.fh-service { position: relative; min-width: 0; border: 1px solid var(--line); background: var(--surface); }
+.fh-services-grid { margin-block-start: 24px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 13px; }
+.fh-service { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
 .fh-service[open] { background: var(--fh-green); color: var(--fh-paper); border-color: var(--fh-green); }
 .fh-service[open]::before { content: ''; width: 34px; border-top: 2px solid var(--fh-gold); position: absolute; inset-block-start: -1px; inset-inline-start: 20px; pointer-events: none; }
-.fh-service summary { display: grid; gap: 20px; min-height: 112px; padding: clamp(16px,2vw,26px); cursor: pointer; list-style: none; }
+.fh-service summary { border-radius: inherit; display: grid; gap: 20px; min-height: 112px; padding: clamp(16px,2vw,26px); cursor: pointer; list-style: none; }
 .fh-service summary::-webkit-details-marker { display: none; }
 .fh-service summary:focus-visible,.fh-service[open] a:focus-visible { outline-offset: -4px; }
 .fh-service[open] :focus-visible { outline-color: var(--fh-gold); }
@@ -112,8 +99,6 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
   .fh-tools .tiles { grid-template-columns: minmax(0,1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.asw-stop-animations) .figma-home .fh-phrases > span { transition: opacity .42s var(--fh-ease), visibility 0s .42s, transform .42s var(--fh-ease); transform: translateY(7px); }
-  html:not(.asw-stop-animations) .figma-home .fh-phrases > span[data-active="true"] { transition-delay: 0s; transform: translateY(0); }
   html:not(.asw-stop-animations) .figma-home [data-fh-arrive] { animation: fh-arrive .48s var(--fh-ease) backwards; animation-delay: var(--fh-delay,0s); }
   html:not(.asw-stop-animations) .figma-home [data-fh-arrive] .fh-glyph path { animation: fh-ink .62s var(--fh-ease) backwards; }
 }
@@ -152,11 +137,25 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
 /* Keep the two original moving banners unmodified by the redesign's sizing rules. */
 .figma-home #partners .wrap,.figma-home #reviews .wrap { max-width: 1120px; padding-inline: max(20px,4vw); }
 .fh-service[open] .fh-glyph { color: var(--fh-gold); }
-.fh-thread-start { position: absolute; width: 1px; height: 1px; left: 2px; bottom: 5px; }
 .fh-step-meta .fh-glyph::before { content: ''; position: absolute; inset: -5px; border: 1px dashed currentColor; border-radius: 50%; opacity: .33; pointer-events: none; }
 .fh-step-meta .fh-glyph .fh-step-ring { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); overflow: visible; transform: rotate(-90deg); pointer-events: none; }
 .fh-step-ring circle { stroke: currentColor; stroke-width: 1.25; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--fh-step-progress,1)); }
+
+.fh-portrait-toggle { position: absolute; inset: 0; z-index: 2; border: 0; border-radius: 49% 49% 0 0 / 42% 42% 0 0; background: transparent; cursor: pointer; }
+.fh-portrait-toggle:focus-visible { outline: 3px solid var(--fh-gold); outline-offset: 4px; }
+.fh-portrait[data-fh-framed="false"] > :is(img,button) { transform: translate(18px,14px); }
+.fh-portrait[data-fh-framed="true"] > svg { filter: drop-shadow(0 0 7px #ffe09e) drop-shadow(0 0 16px #d1a862c9); }
+.fh-step-number { font: 700 .82rem/1 var(--sans); letter-spacing: .12em; }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.asw-stop-animations) .fh-portrait[data-fh-waiting] > img { transform: translate(18px,16px); }
-  html:not(.asw-stop-animations) .fh-portrait[data-fh-entered] > img { transition: transform .62s cubic-bezier(.25,1,.5,1); }
+  html:not(.asw-stop-animations) .fh-phrases > span[data-active]:not(:first-child) { animation: fh-word-enter .41s var(--fh-ease) both; }
+  html:not(.asw-stop-animations) .fh-portrait[data-fh-slide] > :is(img,button) { transition: transform .52s var(--fh-ease); }
+  html:not(.asw-stop-animations) .fh-portrait[data-fh-slide] > svg { transition: filter .16s ease-out; }
+  html:not(.asw-stop-animations) .fh-portrait[data-fh-framed="true"] > svg { transition-delay: .32s; }
+  html:not(.asw-stop-animations) [data-fh-watched]:not([data-fh-seen]) { opacity: 0; }
+  html:not(.asw-stop-animations) [data-fh-watched]:not([data-fh-seen])::before { transform: scaleX(0); }
+  html:not(.asw-stop-animations) [data-fh-watched][data-fh-seen] { animation: fh-label-enter .50s var(--fh-ease) both; }
+  html:not(.asw-stop-animations) [data-fh-watched][data-fh-seen]::before { transform-origin: right center; animation: fh-label-line .60s var(--fh-ease) both; }
 }
+@keyframes fh-word-enter { from { opacity: 0; transform: translateY(.42em); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fh-label-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fh-label-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }

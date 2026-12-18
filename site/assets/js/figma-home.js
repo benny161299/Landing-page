@@ -71,64 +71,37 @@
     photoManual = true;
     setPortrait(portrait.dataset.fhFramed !== 'true');
   });
-  // Scrolling may move one automatic panel. A deliberate choice always takes priority.
+  // Scrolling only opens cards. A visitor's explicit choice remains in place for this visit.
   const servicesGrid = root.querySelector('.fh-services-grid');
   const services = Array.from(servicesGrid.querySelectorAll('.fh-service'), card => ({
     card, summary: card.querySelector('summary'), userOwned: false
   }));
   const stackedServices = matchMedia('(max-width: 900px)');
-  const autoServices = new Set();
   let serviceScroll = false, serviceBusyUntil = 0;
-  function takeService(service) {
-    service.userOwned = true;
-    autoServices.delete(service);
-  }
   services.forEach(service => {
     // Native summary click also covers Enter, Space and assistive technology activation.
-    service.summary.addEventListener('click', () => takeService(service));
-    service.card.addEventListener('focusin', event => {
-      if (event.target.closest('.fh-service-body')) takeService(service);
-    });
+    service.summary.addEventListener('click', () => { service.userOwned = true; });
   });
   function paintServices(still) {
     if (!serviceScroll) return;
     serviceScroll = false;
     if (still || document.hidden || performance.now() < serviceBusyUntil) return;
-    const band = servicesGrid.getBoundingClientRect(), h = innerHeight, stacked = stackedServices.matches;
-    let next = null;
-    if (band.top < h * .68 && band.bottom > 104) {
-      if (stacked) {
-        for (const service of services) {
-          const rect = service.summary.getBoundingClientRect();
-          if (rect.top <= h * .62 && rect.bottom > 80) next = service;
-        }
-      } else {
-        const interval = Math.min(108, h * .14);
-        next = services[Math.min(services.length - 1, Math.floor((h * .68 - band.top) / interval))];
+    const band = servicesGrid.getBoundingClientRect(), h = innerHeight;
+    if (band.top >= h * .68 || band.bottom <= 104) return;
+    let next;
+    if (stackedServices.matches) {
+      for (const service of services) {
+        const rect = service.summary.getBoundingClientRect();
+        if (rect.top <= h * .62 && rect.bottom > 80) next = service;
       }
+    } else {
+      const interval = Math.min(108, h * .14);
+      next = services[Math.min(services.length - 1, Math.floor((h * .68 - band.top) / interval))];
     }
-    const leaving = [];
-    for (const service of autoServices) {
-      if (service === next || service.card.contains(document.activeElement)) continue;
-      if (stacked) {
-        const rect = service.card.getBoundingClientRect();
-        // Leave still-visible text alone on mobile; collapsing it would yank the next card up the screen.
-        if (rect.bottom > 76 && rect.top < h) continue;
-      }
-      leaving.push(service);
-    }
-    leaving.forEach(service => {
-      autoServices.delete(service);
-      if (stacked) service.card.setAttribute('data-fh-offscreen', '');
-      service.card.open = false;
-      if (stacked) requestAnimationFrame(() => service.card.removeAttribute('data-fh-offscreen'));
-    });
-    const opening = next && !next.userOwned && !next.card.open && !next.card.contains(document.activeElement);
-    if (opening) {
-      next.card.open = true;
-      autoServices.add(next);
-    }
-    if (opening || leaving.length) serviceBusyUntil = performance.now() + (opening || !stacked ? 330 : 75);
+    if (!next || next.userOwned || next.card.open || next.card.contains(document.activeElement)) return;
+    next.card.open = true;
+    // Avoid treating layout changes during opening as another user scroll gesture.
+    serviceBusyUntil = performance.now() + 330;
   }
 
   const steps = root.querySelector('[data-fh-steps]');

@@ -42,8 +42,8 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
 .fh-service summary:hover .fh-service-name { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
 .fh-service-meta,.fh-service-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .fh-service-name { font: 700 clamp(1.47rem,2.1vw,2.15rem)/1.13 var(--serif); }
-.fh-plus { font: 400 1.6rem/1 var(--sans); flex: none; }
-.fh-service[open] .fh-plus { transform: rotate(45deg); }
+.fh-plus { font: 700 1.8rem/1 var(--sans); color: var(--brass); flex: none; }
+.fh-service[open] .fh-plus { color: var(--brass-fill); transform: rotate(45deg); }
 .fh-glyph { display: grid; place-items: center; align-items: center; flex: 0 0 auto; border: 1px solid currentColor; border-radius: 50%; width: 56px; height: 56px; color: var(--fh-look); }
 .fh-glyph svg { width: 57%; height: 57%; }
 .fh-service-body { padding: 0 clamp(16px,2vw,26px) 15px; }
@@ -162,7 +162,7 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
 @keyframes fh-label-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.asw-stop-animations) .fh-service .fh-plus { transition: transform .24s var(--fh-ease); }
+  html:not(.asw-stop-animations) .fh-service .fh-plus { transition: transform .2s; }
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     html:not(.asw-stop-animations) .fh-service { interpolate-size: allow-keywords; }
     html:not(.asw-stop-animations) .fh-service::details-content {
@@ -171,7 +171,6 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
       transition: block-size .30s var(--fh-ease), content-visibility .30s allow-discrete;
     }
     html:not(.asw-stop-animations) .fh-service[open]::details-content { block-size: auto; }
-    html:not(.asw-stop-animations) .fh-service[data-fh-offscreen]::details-content { transition: none; }
   }
   @supports not ((interpolate-size: allow-keywords) and selector(details::details-content)) {
     html:not(.asw-stop-animations) .fh-service[open] .fh-service-body { animation: fh-label-enter .26s var(--fh-ease) backwards; }

@@ -133,6 +133,11 @@
 
   const steps = root.querySelector('[data-fh-steps]');
   const stepItems = Array.from(steps.children);
+  const chapterLabels = Array.from(root.querySelectorAll('[data-fh-label]'), label => ({
+    label,
+    // Track the natural position, not the heading's temporarily sticky position on desktop.
+    anchor: label.closest('.fh-process-grid') || label
+  }));
   let frame = 0;
   function paint() {
     frame = 0;
@@ -140,13 +145,24 @@
     const still = motionOff(), height = window.innerHeight;
     paintServices(still);
     const reading = height * .59, rect = steps.getBoundingClientRect();
-    const process = still ? 1 : clamp((reading - rect.top) / Math.max(1, rect.height));
-    const rings = stepItems.map(step => still ? 1 : clamp((reading - step.getBoundingClientRect().top - 43) / 76));
-    steps.style.setProperty('--fh-process-progress', String(process));
-    stepItems.forEach((step, i) => {
-      step.toggleAttribute('data-fh-future', rings[i] === 0);
-      step.style.setProperty('--fh-step-progress', String(rings[i]));
+    const railEnd = still ? rect.bottom : rect.top + clamp((reading - rect.top) / Math.max(1, rect.height)) * rect.height;
+    const rings = stepItems.map(step => {
+      const icon = step.querySelector('.fh-glyph').getBoundingClientRect();
+      const distance = railEnd - (icon.top + icon.height / 2);
+      return { reached: still || distance >= 0, progress: still ? 1 : clamp(distance / 76) };
     });
+    const chapterGate = height * .76;
+    const beforeChapter = chapterLabels.map(({ label, anchor }) => {
+      const bounds = anchor.getBoundingClientRect();
+      const resetGap = label.hasAttribute('data-fh-before') ? 0 : 8;
+      return !still && bounds.top > chapterGate + resetGap;
+    });
+    steps.style.setProperty('--fh-process-progress', String((railEnd - rect.top) / Math.max(1, rect.height)));
+    stepItems.forEach((step, i) => {
+      step.toggleAttribute('data-fh-future', !rings[i].reached);
+      step.style.setProperty('--fh-step-progress', String(rings[i].progress));
+    });
+    chapterLabels.forEach(({ label }, i) => label.toggleAttribute('data-fh-before', beforeChapter[i]));
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
   function syncMotion() { syncHero(); schedule(); }
@@ -162,17 +178,6 @@
   paint();
 
   if (window.IntersectionObserver) {
-    const labels = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.dataset.fhSeen = '';
-        labels.unobserve(entry.target);
-      });
-    }, { threshold: .65, rootMargin: '-70px 0px -9% 0px' });
-    root.querySelectorAll('[data-fh-label]').forEach(node => {
-      node.dataset.fhWatched = '';
-      labels.observe(node);
-    });
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -183,7 +188,7 @@
         setTimeout(() => delete node.dataset.fhArrive, 850);
       }
     }, { threshold: .27, rootMargin: '-75px 0px -14px' });
-    root.querySelectorAll('.fh-service summary,.fh-step-meta,.fh-tools .tiles > a').forEach((node, index) => {
+    root.querySelectorAll('.fh-service summary,.fh-tools .tiles > a').forEach((node, index) => {
       node.style.setProperty('--fh-delay', `${[0,45,75][index % 3]}ms`);
       reveal.observe(node);
     });

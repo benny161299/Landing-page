@@ -1,26 +1,22 @@
-/* Motion for the selected homepage design. Static content is always present. */
-(function () {
+/* Homepage motion. All text and controls are present in the source and work without it. */
+(() => {
   'use strict';
 
   const root = document.documentElement;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hero = document.querySelector('.fh-hero');
-  const phrases = Array.from(hero.querySelectorAll('.fh-phrases > span'));
-  // Only primary section headings. Exclude card titles, the reviews inside the banner,
-  // the trust items, and headings in the shared header and footer.
-  const headings = Array.from(document.querySelectorAll(
-    '#quiz-h, #svc-h, #how-h, #who-h, #about-h, #rev-h, #tools-h, #home-faq-h, #home-h'
-  ));
+  const phrases = [...hero.querySelectorAll('.fh-phrases > span')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const forcedColors = matchMedia('(forced-colors: active)');
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const ease = 'cubic-bezier(.22,.8,.25,1)';
   let motionAllowed = false;
   let heroVisible = true;
   let active = 0;
   let timer = 0;
 
   function savedStop() {
-    try {
-      const saved = JSON.parse(localStorage.getItem('asw-user-settings'));
-      return Boolean(saved && saved.states && saved.states['stop-animations']);
-    } catch (_) { return false; }
+    try { return Boolean(JSON.parse(localStorage.getItem('asw-user-settings'))?.states?.['stop-animations']); }
+    catch (_) { return false; }
   }
 
   function setPhrase(next, animate) {
@@ -33,84 +29,180 @@
 
   function schedulePhrase() {
     clearTimeout(timer);
-    timer = 0;
     if (!motionAllowed || !heroVisible || document.hidden || hero.matches(':focus-within')) return;
-    timer = setTimeout(function () {
+    timer = setTimeout(() => {
       setPhrase((active + 1) % phrases.length, true);
       schedulePhrase();
-    }, 2900);
+    }, 1700);
   }
 
-  // Split only text nodes, keeping spaces, inline markup, SVGs and the original heading title.
-  function revealHeading(heading) {
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      heroVisible = entry.intersectionRatio >= .25;
+      schedulePhrase();
+    }, { threshold: .25 }).observe(hero.querySelector('h1'));
+  }
+
+  // Keep the original markup, spacing and accessible heading names, including inline SVGs.
+  function splitWords(heading) {
+    if (heading.id === 'rev-h') {
+      // This heading is a column flexbox; keep all its words in one flex child.
+      const text = document.createElement('span');
+      text.append(...heading.childNodes);
+      heading.append(text);
+    }
     const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         return /\S/.test(node.data) && !node.parentElement.closest('svg, [aria-hidden="true"]')
           ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
-    // The reviews title is a column flexbox for its decorative rule and text.
-    // Keep the text as one flex child so words stay on the same line.
-    if (heading.id === 'rev-h') {
-      const text = document.createElement('span');
-      text.append(...heading.childNodes);
-      heading.append(text);
-    }
-    const nodes = [];
+    const nodes = [], words = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
-    let wordIndex = 0;
-    nodes.forEach(function (node) {
+    for (const node of nodes) {
       const children = document.createDocumentFragment();
-      node.data.split(/(\s+)/).forEach(function (part) {
-        if (!part) return;
-        if (!/\S/.test(part)) { children.append(part); return; }
+      for (const part of node.data.split(/(\s+)/)) {
+        if (!part) continue;
+        if (!/\S/.test(part)) { children.append(part); continue; }
         const word = document.createElement('span');
         word.className = 'fh-heading-word';
-        word.style.setProperty('--fh-word-index', wordIndex++);
         word.textContent = part;
         children.append(word);
-      });
+        words.push(word);
+      }
       node.replaceWith(children);
+    }
+    return words;
+  }
+
+  // A sticky title must be driven by its natural position, not its stuck position.
+  const anchorFor = node => node.closest('.fh-process-grid') || node;
+  const headings = [...document.querySelectorAll('[data-fh-heading]')].map(node => ({ node, anchor: anchorFor(node) }));
+  const labels = [...document.querySelectorAll('[data-fh-label]')].map(node => ({ node, anchor: anchorFor(node) }));
+  const axis = document.querySelector('.fh-steps');
+  const steps = [...axis.children].map(node => ({ node, icon: node.querySelector('.fh-glyph') }));
+  const header = document.querySelector('header.top');
+  const progressBar = document.createElement('span');
+  progressBar.className = 'fh-scroll-progress';
+  progressBar.setAttribute('aria-hidden', 'true');
+  header.append(progressBar);
+  let scrubbing = false, frame = 0;
+
+  function scrubAnimation(node, from, to, duration, delay = 0) {
+    const animation = node.animate([from, to], { duration, delay, easing: ease, fill: 'both' });
+    animation.pause();
+    animation.currentTime = 0;
+    return animation;
+  }
+
+  function enableScrub() {
+    headings.forEach(heading => {
+      heading.words ||= splitWords(heading.node);
+      // Preserve option 2's timing ratio; scroll rather than a clock runs its playhead.
+      heading.duration = 85 + (heading.words.length - 1) * 112 + 470;
+      heading.animations = heading.words.map((word, index) => scrubAnimation(word,
+        { opacity: 0, transform: 'translateX(.18em) translateY(.14em)' },
+        { opacity: 1, transform: 'translate(0)' }, 470, 85 + index * 112));
+      const icon = heading.node.querySelector(':scope > svg[aria-hidden="true"]');
+      if (icon) heading.animations.push(scrubAnimation(icon, { opacity: 0 }, { opacity: 1 }, 470, 85));
+      heading.last = -1;
     });
-    heading.setAttribute('data-fh-heading-reveal', '');
+    labels.forEach(label => {
+      label.animation = scrubAnimation(label.node.firstElementChild,
+        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity: 1, transform: 'translateY(0)' }, 420);
+      label.last = -1;
+    });
+    scrubbing = true;
+    root.classList.add('fh-motion-active');
   }
 
-  if ('IntersectionObserver' in window) {
-    const entries = new IntersectionObserver(function (items) {
-      items.forEach(function (item) {
-        if (!item.isIntersecting) return;
-        entries.unobserve(item.target);
-        // Reveal once only, and never replay when motion is re-enabled.
-        if (motionAllowed) revealHeading(item.target);
-      });
-    }, { rootMargin: '0px 0px -13% 0px', threshold: 0.08 });
-    headings.forEach(function (heading) { entries.observe(heading); });
-    new IntersectionObserver(function ([entry]) {
-      heroVisible = entry.isIntersecting;
-      schedulePhrase();
-    }).observe(phrases[0].parentElement);
+  function disableScrub() {
+    headings.forEach(heading => heading.animations.forEach(animation => animation.cancel()));
+    labels.forEach(label => {
+      label.animation.cancel();
+      label.node.style.removeProperty('--fh-rule-progress');
+    });
+    steps.forEach(({ node }) => {
+      node.removeAttribute('data-fh-future');
+      node.style.removeProperty('--fh-ring-progress');
+      node.style.removeProperty('--fh-number-progress');
+    });
+    axis.style.removeProperty('--fh-timeline-progress');
+    root.classList.remove('fh-motion-active');
+    scrubbing = false;
   }
 
+  function paint() {
+    frame = 0;
+    if (!scrubbing) return;
+    const height = innerHeight;
+    const top = scrollY;
+    const max = document.scrollingElement.scrollHeight - height;
+    const travel = Math.min(175, Math.max(95, height * .22));
+    const read = height * .94;
+    const headingTimes = headings.map(item => clamp((read - item.anchor.getBoundingClientRect().top) / travel));
+    const labelTimes = labels.map(item => clamp((read - item.anchor.getBoundingClientRect().top + 22) / (travel * .62)));
+    const rail = axis.getBoundingClientRect();
+    const railEnd = Math.max(rail.top, Math.min(rail.bottom, height * .61));
+    const iconDistances = steps.map(({ icon }) => {
+      const box = icon.getBoundingClientRect();
+      return railEnd - box.top - box.height / 2;
+    });
+    // Writes are batched after all layout reads. The same scroll position always yields the same state.
+    headings.forEach((item, i) => {
+      const time = headingTimes[i] * item.duration;
+      if (item.last === time) return;
+      item.last = time;
+      item.animations.forEach(animation => { animation.currentTime = time; });
+    });
+    labels.forEach((item, i) => {
+      const progress = labelTimes[i];
+      if (item.last === progress) return;
+      item.last = progress;
+      item.animation.currentTime = progress * 520;
+      item.node.style.setProperty('--fh-rule-progress', 1 - (1 - progress) ** 2);
+    });
+    progressBar.style.setProperty('--fh-page-progress', max > 0 ? clamp(top / max) : 1);
+    axis.style.setProperty('--fh-timeline-progress', clamp((railEnd - rail.top) / Math.max(1, rail.height)));
+    steps.forEach(({ node }, i) => {
+      const distance = iconDistances[i];
+      node.toggleAttribute('data-fh-future', distance < 0);
+      node.style.setProperty('--fh-ring-progress', clamp(distance / 76));
+      node.style.setProperty('--fh-number-progress', clamp(distance / 45));
+    });
+  }
+
+  function requestPaint() { if (scrubbing && !frame) frame = requestAnimationFrame(paint); }
   function syncMotion() {
-    const allowed = !reduced.matches && !root.classList.contains('asw-stop-animations') && !savedStop();
+    const allowed = !reduced.matches && !forcedColors.matches && !root.classList.contains('asw-stop-animations') && !savedStop();
     if (motionAllowed !== allowed) {
       motionAllowed = allowed;
-      if (!motionAllowed) {
-        setPhrase(0, false);
-        headings.forEach(function (heading) { heading.removeAttribute('data-fh-heading-reveal'); });
-      }
+      if (!allowed) setPhrase(0, false);
       schedulePhrase();
     }
+    const shouldScrub = allowed && typeof Element.prototype.animate === 'function';
+    if (shouldScrub !== scrubbing) {
+      if (shouldScrub) { enableScrub(); paint(); }
+      else disableScrub();
+    }
+    if (root.classList.contains('fh-motion-pending')) root.classList.remove('fh-motion-pending');
   }
 
-  if (reduced.addEventListener) reduced.addEventListener('change', syncMotion);
-  else if (reduced.addListener) reduced.addListener(syncMotion);
-  new MutationObserver(syncMotion).observe(root, { attributes: true, attributeFilter: ['class'] });
-  window.addEventListener('storage', function (event) {
-    if (!event.key || event.key === 'asw-user-settings') syncMotion();
+  [reduced, forcedColors].forEach(query => {
+    if (query.addEventListener) query.addEventListener('change', syncMotion);
+    else if (query.addListener) query.addListener(syncMotion);
   });
+  new MutationObserver(syncMotion).observe(root, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('scroll', requestPaint, { passive: true });
+  window.addEventListener('resize', requestPaint, { passive: true });
+  window.visualViewport?.addEventListener('resize', requestPaint, { passive: true });
+  window.addEventListener('pageshow', requestPaint);
+  window.addEventListener('storage', event => { if (!event.key || event.key === 'asw-user-settings') syncMotion(); });
   document.addEventListener('visibilitychange', schedulePhrase);
   hero.addEventListener('focusin', schedulePhrase);
-  hero.addEventListener('focusout', function () { setTimeout(schedulePhrase, 0); });
+  hero.addEventListener('focusout', () => setTimeout(schedulePhrase, 0));
+  document.fonts?.ready.then(requestPaint);
+  if ('ResizeObserver' in window) new ResizeObserver(requestPaint).observe(document.body);
   syncMotion();
 })();

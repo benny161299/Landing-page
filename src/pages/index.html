@@ -25,12 +25,12 @@
 <link rel="manifest" href="/manifest.json">
 <script>
 if (typeof Element.prototype.animate === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  var bootHomeHeadings = true;
+  var bootHomeLabels = true;
   try {
     var homeASW = JSON.parse(localStorage.getItem('asw-user-settings'));
-    bootHomeHeadings = !(homeASW && homeASW.states && homeASW.states['stop-animations']);
+    bootHomeLabels = !(homeASW && homeASW.states && homeASW.states['stop-animations']);
   } catch (_) {}
-  if (bootHomeHeadings) {
+  if (bootHomeLabels) {
     document.documentElement.classList.add('fh-motion-pending');
     window.addEventListener('load', function () { document.documentElement.classList.remove('fh-motion-pending'); }, { once: true });
   }
@@ -159,7 +159,7 @@ if (typeof Element.prototype.animate === 'function' && matchMedia('(prefers-redu
     <div class="wrap quiz-wrap">
       <div>
         <p class="fh-chapter" data-fh-label><span>נקודת פתיחה</span></p>
-      <h2 class="sec-h" id="quiz-h" data-fh-heading>איפה כדאי להתחיל?</h2>
+      <h2 class="sec-h" id="quiz-h">איפה כדאי להתחיל?</h2>
         <p class="lead">שלוש שאלות קצרות, וקבלו כיוון ראשון לנושא שהכי כדאי לבדוק אצלכם.</p>
       </div>
       <div class="panel quiz">
@@ -176,7 +176,7 @@ if (typeof Element.prototype.animate === 'function' && matchMedia('(prefers-redu
   </section>
 
   <section class="sec fh-services" id="services" aria-labelledby="svc-h"><div class="wrap">
-    <div class="fh-section-lead"><div><p class="fh-chapter" data-fh-label><span>תחומי התמחות</span></p><h2 class="sec-h" id="svc-h" data-fh-heading>במה אני מטפלת</h2></div><p>פנסיה, ביטוח וחיסכון בשפה פשוטה. בחרו תחום כדי לראות מה אפשר לבדוק יחד.</p></div>
+    <div class="fh-section-lead"><div><p class="fh-chapter" data-fh-label><span>תחומי התמחות</span></p><h2 class="sec-h" id="svc-h">במה אני מטפלת</h2></div><p>פנסיה, ביטוח וחיסכון בשפה פשוטה. בחרו תחום כדי לראות מה אפשר לבדוק יחד.</p></div>
     <div class="fh-services-grid">
         <details class="fh-service">
           <summary><h3><span class="fh-service-meta"><span class="fh-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path pathLength="1" d="M4 18h16M7 15v-4m5 4V6m5 9V9"/></svg></span></span><span class="fh-service-name">פנסיה וחיסכון פנסיוני<span class="fh-plus" aria-hidden="true">+</span></span></h3></summary>
@@ -208,7 +208,7 @@ if (typeof Element.prototype.animate === 'function' && matchMedia('(prefers-redu
   </div></section>
 
   <section class="sec fh-process" id="how" aria-labelledby="how-h"><div class="wrap fh-process-grid">
-    <div class="fh-process-title"><p class="fh-chapter" data-fh-label><span>איך זה עובד</span></p><h2 class="sec-h" id="how-h" data-fh-heading>שלושה צעדים<br><span class="fh-process-accent">לשקט נפשי</span></h2></div>
+    <div class="fh-process-title"><p class="fh-chapter" data-fh-label><span>איך זה עובד</span></p><h2 class="sec-h" id="how-h">שלושה צעדים<br><span class="fh-process-accent">לשקט נפשי</span></h2></div>
     <ol class="fh-steps">
       <li><div class="fh-step-meta"><span class="fh-glyph" aria-hidden="true"><svg class="fh-step-ring" viewBox="0 0 52 52" fill="none" focusable="false"><circle cx="26" cy="26" r="25" pathLength="1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path pathLength="1" d="M4 5h16v11H9l-5 3V5Zm4 5h8m-8 3h5"/></svg></span><bdi class="fh-step-number" aria-hidden="true">01</bdi></div><h3>שיחה קצרה</h3><p>נקבע זמן נוח, בטלפון, בוואטסאפ או בזום. אשמע מה חשוב לכם ומה המצב היום.</p></li>
       <li><div class="fh-step-meta"><span class="fh-glyph" aria-hidden="true"><svg class="fh-step-ring" viewBox="0 0 52 52" fill="none" focusable="false"><circle cx="26" cy="26" r="25" pathLength="1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path pathLength="1" d="M5 4h14v16H5V4Zm4 8 2 2 4-5"/></svg></span><bdi class="fh-step-number" aria-hidden="true">02</bdi></div><h3>בדיקה והשוואה</h3><p>באישורכם אאתר את הביטוחים והחסכונות שיש לכם, ואשווה בין החברות.</p></li>
@@ -218,7 +218,7 @@ if (typeof Element.prototype.animate === 'function' && matchMedia('(prefers-redu
 
   <section class="sec" id="who" aria-labelledby="who-h">
     <div class="wrap">
-      <h2 class="sec-h" id="who-h" data-fh-heading>לכל שלב בחיים יש צרכים אחרים</h2>
+      <h2 class="sec-h" id="who-h">לכל שלב בחיים יש צרכים אחרים</h2>
       <div class="aud">
         <div class="aud-row"><h3>משפחות צעירות</h3><p>הגנה על המשפחה: ביטוח חיים, ביטוח בריאות וכיסוי למקרה של מחלה או תאונה, בלי לשלם על מה שלא צריך.</p></div>
         <div class="aud-row"><h3>שכירים</h3><p>בדיקת הפנסיה והחיסכון: דמי ניהול, כיסויים ומסלולים. לפעמים שינוי קטן עושה הבדל גדול לאורך השנים.</p></div>
@@ -231,7 +231,7 @@ if (typeof Element.prototype.animate === 'function' && matchMedia('(prefers-redu
   <section class="sec" style="padding-top:0" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <p class="fh-chapter" data-fh-label><span>נעים להכיר</span></p>
-      <h2 id="about-h" data-fh-heading class="quote">מאחורי כל פוליסה ותוכנית פנסיונית עומד אדם, משפחה ועתיד שחשוב לשמור עליו.</h2>
+      <h2 id="about-h" class="quote">מאחורי כל פוליסה ותוכנית פנסיונית עומד אדם, משפחה ועתיד שחשוב לשמור עליו.</h2>
       <div class="about-grid">
         <div>
           <p>נעים להכיר, אני רחל לסקר, סוכנת פנסיונית בתחום הביטוח, הפנסיה והפיננסים, עם ניסיון של כ־10 שנים.</p>
@@ -249,7 +249,7 @@ if (typeof Element.prototype.animate === 'function' && matchMedia('(prefers-redu
 
   <section class="sec" style="padding-top:0" id="reviews" aria-labelledby="rev-h">
     <div class="wrap">
-      <h2 class="sec-h rev-h" id="rev-h" data-fh-heading>לקוחות מספרים</h2>
+      <h2 class="sec-h rev-h" id="rev-h">לקוחות מספרים</h2>
       <p class="lead">חוות דעת שפורסמו ב-Google על השירות שלי.</p>
     </div>
     <div class="marquee marquee-single marquee-rev" dir="ltr" tabindex="0" role="region" aria-label="ביקורות לקוחות שפורסמו ב-Google">
@@ -509,7 +509,7 @@ if (typeof Element.prototype.animate === 'function' && matchMedia('(prefers-redu
   <section class="sec band" aria-labelledby="tools-h">
     <div class="wrap">
       <p class="fh-chapter" data-fh-label><span>כלים וחישובים</span></p>
-      <h2 class="sec-h tools-h2" id="tools-h" data-fh-heading><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg><span>נסו בעצמכם: מחשבונים להמחשה</span></h2>
+      <h2 class="sec-h tools-h2" id="tools-h"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg><span>נסו בעצמכם: מחשבונים להמחשה</span></h2>
       <p class="lead">כמה זה משנה? שלושה כלים שמראים איך זמן, דמי ניהול והפקדות משפיעים על החיסכון.</p>
       <div class="tiles">
         <a href="/tools/management-fees/"><svg class="tile-ico" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.2 14.8l5.6-5.6"/><circle cx="9.6" cy="9.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.4" cy="14.4" r="1.1" fill="currentColor" stroke="none"/></svg><h3>השפעת דמי ניהול</h3><p>השוו שני תרחישים וראו את ההפרש בצבירה.</p></a>
@@ -521,11 +521,11 @@ if (typeof Element.prototype.animate === 'function' && matchMedia('(prefers-redu
   </section>
 
   <section class="sec" aria-labelledby="home-faq-h"><div class="wrap">
-  <h2 class="sec-h" id="home-faq-h" data-fh-heading>שאלות נפוצות</h2><div class="faq"><details><summary>האם צריך להגיע למשרד?</summary><p>לא. רוב השירות ניתן מרחוק, בטלפון, בוואטסאפ ובזום, והחתימות נעשות דיגיטלית. אם אתם באזור בית שמש ונוח לכם להיפגש, אפשר לתאם.</p></details><details><summary>כמה עולה השירות?</summary><p>השיחה והבדיקה הראשונית ללא עלות וללא התחייבות. כמו סוכנים אחרים בתחום, אני מקבלת עמלה מהחברה על מוצר שנרכש דרכי, ואני מציגה זאת בשקיפות מראש.</p></details><details><summary>מה זה אומר שאת סוכנת עצמאית?</summary><p>אני לא קשורה לחברת ביטוח אחת. אני עובדת מול כל החברות, ולכן יכולה להשוות ולהמליץ על מה שמתאים לכם.</p></details><details><summary>איך בוחרים סוכן ביטוח פנסיוני?</summary><p>כדאי לבדוק שהסוכן או הסוכנת עצמאיים ולא קשורים לחברה אחת, שמשווים בין כמה חברות לפני ההמלצה, ושמסבירים בשקיפות איך הם מתוגמלים. אני עובדת בדיוק ככה: בודקת מה יש לכם היום, משווה בין החברות, ומסבירה מראש שהעמלה מגיעה מהחברה על מוצר שנרכש דרכי. לרשימת הבדיקות המלאה: <a href="/blog/recommended-insurance-agent/">איך מזהים סוכן ביטוח מומלץ</a>.</p></details><details><summary>מה צריך להכין לפני השיחה הראשונה?</summary><p>שום דבר מיוחד. בהמשך, באישורכם, אאתר את הביטוחים והחסכונות הקיימים שלכם ונעבור עליהם יחד.</p></details><details><summary>מה קורה עם הפרטים שלי?</summary><p>הפרטים משמשים ליצירת קשר איתכם בנוגע לפנייה בלבד. פרטים נוספים על מה נאסף ולמי מועבר מופיעים ב<a href="/privacy-policy/">מדיניות הפרטיות</a>.</p></details></div></div></section><section class="sec band" id="contact" aria-labelledby="home-h">
+  <h2 class="sec-h" id="home-faq-h">שאלות נפוצות</h2><div class="faq"><details><summary>האם צריך להגיע למשרד?</summary><p>לא. רוב השירות ניתן מרחוק, בטלפון, בוואטסאפ ובזום, והחתימות נעשות דיגיטלית. אם אתם באזור בית שמש ונוח לכם להיפגש, אפשר לתאם.</p></details><details><summary>כמה עולה השירות?</summary><p>השיחה והבדיקה הראשונית ללא עלות וללא התחייבות. כמו סוכנים אחרים בתחום, אני מקבלת עמלה מהחברה על מוצר שנרכש דרכי, ואני מציגה זאת בשקיפות מראש.</p></details><details><summary>מה זה אומר שאת סוכנת עצמאית?</summary><p>אני לא קשורה לחברת ביטוח אחת. אני עובדת מול כל החברות, ולכן יכולה להשוות ולהמליץ על מה שמתאים לכם.</p></details><details><summary>איך בוחרים סוכן ביטוח פנסיוני?</summary><p>כדאי לבדוק שהסוכן או הסוכנת עצמאיים ולא קשורים לחברה אחת, שמשווים בין כמה חברות לפני ההמלצה, ושמסבירים בשקיפות איך הם מתוגמלים. אני עובדת בדיוק ככה: בודקת מה יש לכם היום, משווה בין החברות, ומסבירה מראש שהעמלה מגיעה מהחברה על מוצר שנרכש דרכי. לרשימת הבדיקות המלאה: <a href="/blog/recommended-insurance-agent/">איך מזהים סוכן ביטוח מומלץ</a>.</p></details><details><summary>מה צריך להכין לפני השיחה הראשונה?</summary><p>שום דבר מיוחד. בהמשך, באישורכם, אאתר את הביטוחים והחסכונות הקיימים שלכם ונעבור עליהם יחד.</p></details><details><summary>מה קורה עם הפרטים שלי?</summary><p>הפרטים משמשים ליצירת קשר איתכם בנוגע לפנייה בלבד. פרטים נוספים על מה נאסף ולמי מועבר מופיעים ב<a href="/privacy-policy/">מדיניות הפרטיות</a>.</p></details></div></div></section><section class="sec band" id="contact" aria-labelledby="home-h">
   <div class="wrap contact-grid">
     <div>
       <p class="fh-chapter" data-fh-label><span>צור קשר</span></p>
-      <h2 class="sec-h" id="home-h" data-fh-heading>העתיד שלכם חשוב לי. יחד נדאג לו כבר היום.</h2>
+      <h2 class="sec-h" id="home-h">העתיד שלכם חשוב לי. יחד נדאג לו כבר היום.</h2>
       <p class="lead">השאירו פרטים ואחזור אליכם, או פנו אליי ישירות.</p>
       <div class="direct">
         <a class="tel" href="tel:+972559535605"><span class="ltr">055-953-5605</span></a>

@@ -125,7 +125,6 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
 .fh-service summary h3 { display: grid; gap: 20px; margin: 0; }
 .figma-home .fh-service .svc a { display: grid; }
 .fh-step-number { font: 700 .87rem/1 var(--sans); letter-spacing: .12em; opacity: var(--fh-number-progress,1); transform: translateY(calc(7px * (1 - var(--fh-number-progress,1)))); }
-.fh-heading-word { display: inline-block; white-space: nowrap; }
 
 @media (min-width: 861px) and (max-width: 1040px) {
   .fh-services-grid { gap: 10px; }
@@ -148,7 +147,7 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
   html:not(.asw-stop-animations) .fh-phrases > span[data-entering] {
     animation: fh-phrase-enter .41s var(--fh-ease) both;
   }
-  html.fh-motion-pending:not(.asw-stop-animations) :is([data-fh-heading],[data-fh-label]) { opacity: 0; }
+  html.fh-motion-pending:not(.asw-stop-animations) [data-fh-label] { opacity: 0; }
   html.fh-motion-active:not(.asw-stop-animations) .fh-scroll-progress { display: block; }
   html.fh-motion-active:not(.asw-stop-animations) .fh-steps > li[data-fh-future]::before {
     background: var(--fh-night); border: 1px solid var(--fh-gold);
@@ -168,5 +167,5 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
 }
 @media print {
   .fh-scroll-progress { display: none !important; }
-  [data-fh-heading],[data-fh-label],.fh-heading-word,[data-fh-label] > span { opacity: 1 !important; transform: none !important; }
+  [data-fh-label],[data-fh-label] > span { opacity: 1 !important; transform: none !important; }
 }

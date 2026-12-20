@@ -98,41 +98,8 @@
     });
   }
 
-  // Keep the original markup, spacing and accessible heading names, including inline SVGs.
-  function splitWords(heading) {
-    if (heading.id === 'rev-h') {
-      // This heading is a column flexbox; keep all its words in one flex child.
-      const text = document.createElement('span');
-      text.append(...heading.childNodes);
-      heading.append(text);
-    }
-    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        return /\S/.test(node.data) && !node.parentElement.closest('svg, [aria-hidden="true"]')
-          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-      }
-    });
-    const nodes = [], words = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    for (const node of nodes) {
-      const children = document.createDocumentFragment();
-      for (const part of node.data.split(/(\s+)/)) {
-        if (!part) continue;
-        if (!/\S/.test(part)) { children.append(part); continue; }
-        const word = document.createElement('span');
-        word.className = 'fh-heading-word';
-        word.textContent = part;
-        children.append(word);
-        words.push(word);
-      }
-      node.replaceWith(children);
-    }
-    return words;
-  }
-
-  // A sticky title must be driven by its natural position, not its stuck position.
+  // Drive the sticky process label from its natural position on desktop.
   const anchorFor = node => node.closest('.fh-process-grid') || node;
-  const headings = [...document.querySelectorAll('[data-fh-heading]')].map(node => ({ node, anchor: anchorFor(node) }));
   const labels = [...document.querySelectorAll('[data-fh-label]')].map(node => ({ node, anchor: anchorFor(node) }));
   const axis = document.querySelector('.fh-steps');
   const steps = [...axis.children].map(node => ({ node, icon: node.querySelector('.fh-glyph') }));
@@ -143,25 +110,14 @@
   header.append(progressBar);
   let scrubbing = false, frame = 0;
 
-  function scrubAnimation(node, from, to, duration, delay = 0) {
-    const animation = node.animate([from, to], { duration, delay, easing: ease, fill: 'both' });
+  function scrubAnimation(node, from, to, duration) {
+    const animation = node.animate([from, to], { duration, easing: ease, fill: 'both' });
     animation.pause();
     animation.currentTime = 0;
     return animation;
   }
 
   function enableScrub() {
-    headings.forEach(heading => {
-      heading.words ||= splitWords(heading.node);
-      // Preserve option 2's timing ratio; scroll rather than a clock runs its playhead.
-      heading.duration = 85 + (heading.words.length - 1) * 112 + 470;
-      heading.animations = heading.words.map((word, index) => scrubAnimation(word,
-        { opacity: 0, transform: 'translateX(.18em) translateY(.14em)' },
-        { opacity: 1, transform: 'translate(0)' }, 470, 85 + index * 112));
-      const icon = heading.node.querySelector(':scope > svg[aria-hidden="true"]');
-      if (icon) heading.animations.push(scrubAnimation(icon, { opacity: 0 }, { opacity: 1 }, 470, 85));
-      heading.last = -1;
-    });
     labels.forEach(label => {
       label.animation = scrubAnimation(label.node.firstElementChild,
         { opacity: 0, transform: 'translateY(8px)' },
@@ -173,7 +129,6 @@
   }
 
   function disableScrub() {
-    headings.forEach(heading => heading.animations.forEach(animation => animation.cancel()));
     labels.forEach(label => {
       label.animation.cancel();
       label.node.style.removeProperty('--fh-rule-progress');
@@ -194,13 +149,11 @@
     const height = innerHeight;
     const top = scrollY;
     const max = document.scrollingElement.scrollHeight - height;
-    // On phones wait until the title reaches the upper reading zone. Finish
-    // the scroll-linked reveal before it can go under the sticky header.
+    // On phones reveal the small labels in the upper reading zone.
     const mobile = stackedServices.matches;
     const travel = mobile ? Math.min(144, Math.max(120, height * .09 + 64)) : Math.min(175, Math.max(95, height * .22));
     const read = mobile ? header.getBoundingClientRect().bottom + travel + 12 : height * .94;
     const topOf = item => (mobile ? item.node : item.anchor).getBoundingClientRect().top;
-    const headingTimes = headings.map(item => clamp((read - topOf(item)) / travel));
     const labelTimes = labels.map(item => clamp((read - topOf(item) + (mobile ? 0 : 22)) / (travel * .62)));
     const rail = axis.getBoundingClientRect();
     const railEnd = Math.max(rail.top, Math.min(rail.bottom, height * .61));
@@ -209,12 +162,6 @@
       return railEnd - box.top - box.height / 2;
     });
     // Writes are batched after all layout reads. The same scroll position always yields the same state.
-    headings.forEach((item, i) => {
-      const time = headingTimes[i] * item.duration;
-      if (item.last === time) return;
-      item.last = time;
-      item.animations.forEach(animation => { animation.currentTime = time; });
-    });
     labels.forEach((item, i) => {
       const progress = labelTimes[i];
       if (item.last === progress) return;

@@ -4,7 +4,7 @@
   'use strict';
   const doc = document;
 
-  // סנכרון דגלי ווידג'טים מ-localStorage (הנושא מנוהל על ידי consent.js ומתג הכותרת)
+  // סנכרון דגלי ווידג'טים מ-localStorage (הנושא מנוהל על ידי האתחול בראש המסמך ומתג הכותרת)
   try {
     if (localStorage.getItem('asw_accessibility_widget_dismissed') === 'true') {
       doc.documentElement.setAttribute('data-asw-dismissed', 'true');

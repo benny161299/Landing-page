@@ -82,12 +82,21 @@ function* walk(dir) {
   }
 }
 
+// The theme boots after its meta tag, without waiting on the consent download.
+const themeInit = fs.readFileSync(path.join(SRC, 'partials/theme-init.html'), 'utf8').trimEnd();
 const written = new Set();
 let built = 0;
 for (const pagePath of walk(PAGES)) {
   const rel = path.relative(PAGES, pagePath).split(path.sep).join('/');
   const id = pageId(rel);
   let html = fs.readFileSync(pagePath, 'utf8');
+
+  const consentTag = '<script src="/assets/js/consent.js"></script>\n';
+  const themeMeta = /<meta name="theme-color" content="[^"]+">/;
+  if (html.includes(consentTag)) {
+    if (!themeMeta.test(html)) throw new Error(`${rel}: missing theme-color meta`);
+    html = html.replace(consentTag, '').replace(themeMeta, (meta) => `${meta}\n${themeInit}`);
+  }
 
   html = html.replace(/^[ \t]*<!-- @include ([\w/.-]+) -->[ \t]*$/gm, (m, partial) => {
     const partialPath = path.join(SRC, partial);

@@ -1,7 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<script src="/assets/js/consent.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ביטוח חיים למשכנתא: דרך הבנק, ישירות או דרך סוכן | רחל לסקר</title>
@@ -9,6 +8,29 @@
 <link rel="canonical" href="https://www.lasker-insurances.com/blog/mortgage-life-insurance-options/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#14393D">
+<style>html{background:#F2F5F3}html[data-theme="dark"]{background:#0C1F22}</style>
+<script>
+/* אתחול ערכת הנושא (בהיר/כהה) - רץ בראש כל עמוד לפני הציור הראשון כדי למנוע הבהוב:
+   בחירה ידנית במתג הכותרת נשמרת ב-localStorage ('rl-theme'); בלעדיה נקבע לפי העדפת המכשיר,
+   ושינוי העדפת המכשיר מתעדכן אוטומטית כל עוד לא נשמרה בחירה ידנית. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function manual() {
+    try { var t = localStorage.getItem('rl-theme'); return (t === 'light' || t === 'dark') ? t : null; } catch (_) { return null; }
+  }
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0C1F22' : '#14393D');
+    root.dispatchEvent(new Event('rl:themechange'));
+  }
+  applyTheme(manual() || (mq && mq.matches ? 'dark' : 'light'));
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (!manual()) applyTheme(mq.matches ? 'dark' : 'light'); });
+})();
+</script>
+<script src="/assets/js/consent.js" defer></script>
 <meta property="og:type" content="article"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="רחל לסקר">
 <meta property="og:title" content="ביטוח חיים למשכנתא: דרך הבנק, ישירות או דרך סוכן | רחל לסקר"><meta property="og:description" content="ביטוח חיים למשכנתא: מה הבנק רשאי לדרוש, למה לא חייבים לבטח דרכו, מה הזכויות שלכם לפי בנק ישראל ואיך משווים מחירים. מדריך פשוט "><meta property="og:url" content="https://www.lasker-insurances.com/blog/mortgage-life-insurance-options/">
 <meta property="og:image" content="https://www.lasker-insurances.com/assets/blog/mortgage-life-insurance-options.jpg"><meta property="og:image:alt" content="איור: בית עם מפתח זהב ומגן">

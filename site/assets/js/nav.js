@@ -99,8 +99,7 @@
     if (m) { m.setAttribute('tabindex', '-1'); m.focus(); }
   });
 
-  /* מתג מצב תצוגה (בהיר/כהה): שומר בחירה ידנית ב-localStorage, מחליף אייקון שמש/ירח,
-     ומפעיל מעבר צבעים קצר דרך המחלקה theming (נדלג כשמופעלת הפחתת תנועה) */
+  // The header toggle persists manual choice and keeps the accessible state in sync.
   const themeBtn = $('.theme-toggle');
   if (themeBtn) {
     const themeMeta = doc.querySelector('meta[name="theme-color"]');
@@ -112,15 +111,17 @@
       themeBtn.setAttribute('aria-pressed', String(dark));
       themeBtn.setAttribute('aria-label', dark ? 'מעבר למצב בהיר' : 'מעבר למצב כהה');
     };
-    setToggleState(doc.documentElement.getAttribute('data-theme') === 'dark');
+    const syncToggle = () => setToggleState(doc.documentElement.getAttribute('data-theme') === 'dark');
+    syncToggle();
+    doc.documentElement.addEventListener('rl:themechange', syncToggle);
     themeBtn.addEventListener('click', () => {
       const dark = doc.documentElement.getAttribute('data-theme') === 'dark';
       const next = dark ? 'light' : 'dark';
       try { localStorage.setItem('rl-theme', next); } catch (_) {}
-      /* החלפה מיידית: שני המצבים קריאים ואין פריימי ביניים; האלגנטיות באנימציית
-         האייקון (מונעת מ-aria-pressed) שנשארת גלויה ללא כיסוי המסך */
-      setToggleState(next === 'dark');
+      // Only an explicit click enables icon motion; first paint is always static.
+      themeBtn.classList.add('tt-animate');
       applyThemeAttr(next);
+      syncToggle();
     });
   }
 })();

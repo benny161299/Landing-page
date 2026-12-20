@@ -197,7 +197,7 @@
     // On phones wait until the title reaches the upper reading zone. Finish
     // the scroll-linked reveal before it can go under the sticky header.
     const mobile = stackedServices.matches;
-    const travel = mobile ? Math.min(120, Math.max(96, height * .09 + 40)) : Math.min(175, Math.max(95, height * .22));
+    const travel = mobile ? Math.min(144, Math.max(120, height * .09 + 64)) : Math.min(175, Math.max(95, height * .22));
     const read = mobile ? header.getBoundingClientRect().bottom + travel + 12 : height * .94;
     const topOf = item => (mobile ? item.node : item.anchor).getBoundingClientRect().top;
     const headingTimes = headings.map(item => clamp((read - topOf(item)) / travel));

@@ -43,6 +43,51 @@
     }, { threshold: .25 }).observe(hero.querySelector('h1'));
   }
 
+
+  // The demo's one-way disclosure: auto-open on genuine page scroll, or activate with mouse/keyboard.
+  // In the no-JS fallback these remain ordinary, fully reversible native details.
+  const services = [...document.querySelectorAll('.fh-service')].map(card => ({ card, summary: card.querySelector('summary') }));
+  const stackedServices = matchMedia('(max-width: 860px)');
+  let serviceFrame = 0;
+  let lastServiceScroll = scrollY;
+
+  function openService({ card, summary }) {
+    if (card.open) return;
+    if (motionAllowed) {
+      card.setAttribute('data-fh-ink', '');
+      setTimeout(() => card.removeAttribute('data-fh-ink'), 1050);
+    }
+    card.open = true;
+    summary.setAttribute('aria-disabled', 'true');
+  }
+
+  services.forEach(service => {
+    service.summary.addEventListener('click', event => {
+      event.preventDefault();
+      openService(service);
+    });
+    service.card.addEventListener('focusin', event => {
+      if (event.target !== service.summary && !service.summary.contains(event.target)) {
+        // A fast tab to a service link must not land on visually hidden content.
+        service.card.removeAttribute('data-fh-ink');
+      }
+    });
+  });
+
+  function checkServiceScroll() {
+    if (serviceFrame) return;
+    serviceFrame = requestAnimationFrame(() => {
+      serviceFrame = 0;
+      const current = scrollY;
+      if (current === lastServiceScroll) return;
+      lastServiceScroll = current;
+      if (current < 1 || document.hidden) return;
+      const trigger = innerHeight * (stackedServices.matches ? .52 : .78);
+      const arriving = services.filter(({ card }) => !card.open && card.getBoundingClientRect().top + 24 <= trigger);
+      arriving.forEach(openService);
+    });
+  }
+
   // Keep the original markup, spacing and accessible heading names, including inline SVGs.
   function splitWords(heading) {
     if (heading.id === 'rev-h') {
@@ -178,7 +223,10 @@
     const allowed = !reduced.matches && !forcedColors.matches && !root.classList.contains('asw-stop-animations') && !savedStop();
     if (motionAllowed !== allowed) {
       motionAllowed = allowed;
-      if (!allowed) setPhrase(0, false);
+      if (!allowed) {
+        setPhrase(0, false);
+        services.forEach(({ card }) => card.removeAttribute('data-fh-ink'));
+      }
       schedulePhrase();
     }
     const shouldScrub = allowed && typeof Element.prototype.animate === 'function';
@@ -195,6 +243,7 @@
   });
   new MutationObserver(syncMotion).observe(root, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('scroll', requestPaint, { passive: true });
+  window.addEventListener('scroll', checkServiceScroll, { passive: true });
   window.addEventListener('resize', requestPaint, { passive: true });
   window.visualViewport?.addEventListener('resize', requestPaint, { passive: true });
   window.addEventListener('pageshow', requestPaint);

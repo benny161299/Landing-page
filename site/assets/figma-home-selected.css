@@ -22,14 +22,14 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
 .fh-section-lead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 26px; }
 .fh-section-lead > p { max-width: 34ch; color: var(--muted); }
 .fh-services-grid { margin-block-start: 24px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 13px; }
-.fh-service { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
+.fh-service { position: relative; isolation: isolate; --fh-card-delay: 0ms; min-width: 0; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
 .fh-service[open] { background: var(--fh-green); color: var(--fh-paper); border-color: var(--fh-green); }
-.fh-service[open]::before { content: ''; width: 34px; border-top: 2px solid var(--fh-gold); position: absolute; inset-block-start: -1px; inset-inline-start: 20px; pointer-events: none; }
+.fh-service[open]::before { content: ''; width: 34px; border-top: 2px solid var(--fh-gold); position: absolute; inset-block-start: -1px; inset-inline-start: 20px; pointer-events: none; z-index: 2; }
 .fh-service summary { border-radius: inherit; min-height: 184px; padding: clamp(16px,2vw,26px); cursor: pointer; list-style: none; }
 .fh-service summary::-webkit-details-marker { display: none; }
 .fh-service summary:focus-visible,.fh-service[open] a:focus-visible { outline-offset: -4px; }
 .fh-service[open] :focus-visible { outline-color: var(--fh-gold); }
-.fh-service summary:hover .fh-service-name { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
+.fh-service summary:not([aria-disabled="true"]):hover .fh-service-name { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
 .fh-service-meta,.fh-service-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .fh-service-name { font: 700 clamp(1.47rem,2.1vw,2.15rem)/1.13 var(--serif); }
 .fh-plus { font: 700 1.8rem/1 var(--sans); color: var(--brass); flex: none; }
@@ -61,23 +61,55 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
 .fh-step-meta .fh-glyph::before { content: ''; position: absolute; inset: -5px; border: 1px dashed currentColor; border-radius: 50%; opacity: .33; pointer-events: none; }
 .fh-step-meta .fh-glyph .fh-step-ring { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); overflow: visible; transform: rotate(-90deg); pointer-events: none; }
 .fh-step-ring circle { stroke: currentColor; stroke-width: 1.25; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--fh-ring-progress,1)); }
-@keyframes fh-label-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.asw-stop-animations) .fh-service .fh-plus { transition: transform .2s; }
-  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
-    html:not(.asw-stop-animations) .fh-service { interpolate-size: allow-keywords; }
-    html:not(.asw-stop-animations) .fh-service::details-content {
-      block-size: 0;
-      overflow: clip;
-      transition: block-size .30s var(--fh-ease), content-visibility .30s allow-discrete;
-    }
-    html:not(.asw-stop-animations) .fh-service[open]::details-content { block-size: auto; }
+/* Service card option 2: the green wash radiates from the upper icon. */
+@media (min-width: 861px) {
+  .fh-service:nth-child(2) { --fh-card-delay: 64ms; }
+  .fh-service:nth-child(3) { --fh-card-delay: 128ms; }
+}
+.fh-service summary[aria-disabled="true"] { cursor: default; }
+.fh-service-fold { display: grid; grid-template-rows: 0fr; }
+.fh-service[open] .fh-service-fold { grid-template-rows: 1fr; }
+.fh-service-clip { min-height: 0; overflow: hidden; border-end-start-radius: 23px; border-end-end-radius: 23px; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html.fh-motion-active:not(.asw-stop-animations) .fh-service[data-fh-ink][open] {
+    animation: fh-ink-base .82s steps(1,end) var(--fh-card-delay) both;
   }
-  @supports not ((interpolate-size: allow-keywords) and selector(details::details-content)) {
-    html:not(.asw-stop-animations) .fh-service[open] .fh-service-body { animation: fh-label-enter .26s var(--fh-ease) backwards; }
+  html.fh-motion-active:not(.asw-stop-animations) .fh-service[data-fh-ink][open]::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    border-radius: inherit; background: var(--fh-green);
+    animation: fh-ink-wave .82s var(--fh-ease) var(--fh-card-delay) both;
+  }
+  html.fh-motion-active:not(.asw-stop-animations) .fh-service[data-fh-ink][open] summary {
+    animation: fh-ink-text .52s ease var(--fh-card-delay) both;
+  }
+  html.fh-motion-active:not(.asw-stop-animations) .fh-service[data-fh-ink] .fh-plus {
+    transition: transform .42s var(--fh-ease) var(--fh-card-delay), color .34s ease var(--fh-card-delay);
+  }
+  html.fh-motion-active:not(.asw-stop-animations) .fh-service[data-fh-ink] .fh-glyph {
+    transition: color .34s ease var(--fh-card-delay);
+  }
+  html.fh-motion-active:not(.asw-stop-animations) .fh-service[data-fh-ink][open] .fh-service-fold {
+    transition: grid-template-rows .64s var(--fh-ease) calc(220ms + var(--fh-card-delay));
+  }
+  html.fh-motion-active:not(.asw-stop-animations) .fh-service[data-fh-ink][open] .fh-service-body {
+    animation: fh-ink-appear .43s ease calc(275ms + var(--fh-card-delay)) both;
   }
 }
+@keyframes fh-ink-wave {
+  from { clip-path: circle(12px at calc(100% - 48px) 50px); }
+  to { clip-path: circle(152% at calc(100% - 48px) 50px); }
+}
+@keyframes fh-ink-base {
+  from { background-color: var(--surface); border-color: var(--line); }
+  to { background-color: var(--fh-green); border-color: var(--fh-green); }
+}
+@keyframes fh-ink-text {
+  0% { color: var(--ink); opacity: 1; }
+  28% { color: var(--ink); opacity: 0; }
+  42% { color: var(--fh-paper); opacity: 0; }
+  100% { color: var(--fh-paper); opacity: 1; }
+}
+@keyframes fh-ink-appear { from { opacity: 0; } to { opacity: 1; } }
 
 /* Keep the production portrait and its reversible scroll progress. */
 .figma-home .fh-hero h1 { font-size: clamp(2.75rem,5.2vw,5rem); line-height: 1.04; margin: 0 0 20px; max-width: none; }

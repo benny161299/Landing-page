@@ -29,7 +29,7 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
 .fh-service summary::-webkit-details-marker { display: none; }
 .fh-service summary:focus-visible,.fh-service[open] a:focus-visible { outline-offset: -4px; }
 .fh-service[open] :focus-visible { outline-color: var(--fh-gold); }
-.fh-service summary:not([aria-disabled="true"]):hover .fh-service-name { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
+.fh-service:not([open]) summary:hover .fh-service-name { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
 .fh-service-meta,.fh-service-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .fh-service-name { font: 700 clamp(1.47rem,2.1vw,2.15rem)/1.13 var(--serif); }
 .fh-plus { font: 700 1.8rem/1 var(--sans); color: var(--brass); flex: none; }
@@ -66,7 +66,6 @@ html[data-theme="dark"] .figma-home { --fh-look: #ddb378; }
   .fh-service:nth-child(2) { --fh-card-delay: 64ms; }
   .fh-service:nth-child(3) { --fh-card-delay: 128ms; }
 }
-.fh-service summary[aria-disabled="true"] { cursor: default; }
 .fh-service-fold { display: grid; grid-template-rows: 0fr; }
 .fh-service[open] .fh-service-fold { grid-template-rows: 1fr; }
 .fh-service-clip { min-height: 0; overflow: hidden; border-end-start-radius: 23px; border-end-end-radius: 23px; }

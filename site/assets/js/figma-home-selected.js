@@ -44,32 +44,42 @@
   }
 
 
-  // The demo's one-way disclosure: auto-open on genuine page scroll, or activate with mouse/keyboard.
-  // In the no-JS fallback these remain ordinary, fully reversible native details.
-  const services = [...document.querySelectorAll('.fh-service')].map(card => ({ card, summary: card.querySelector('summary') }));
+  // Auto-open once. An explicit open or close wins over later scrolling.
+  // Without JS these are still ordinary native disclosures.
+  const services = [...document.querySelectorAll('.fh-service')].map(card => ({
+    card, summary: card.querySelector('summary'), autoHandled: false, inkTimer: 0
+  }));
   const stackedServices = matchMedia('(max-width: 860px)');
   let serviceFrame = 0;
   let lastServiceScroll = scrollY;
 
-  function openService({ card, summary }) {
-    if (card.open) return;
+  function finishInk(service) {
+    clearTimeout(service.inkTimer);
+    service.card.removeAttribute('data-fh-ink');
+  }
+
+  function openService(service) {
+    service.autoHandled = true;
+    if (service.card.open) return;
     if (motionAllowed) {
-      card.setAttribute('data-fh-ink', '');
-      setTimeout(() => card.removeAttribute('data-fh-ink'), 1050);
+      service.card.setAttribute('data-fh-ink', '');
+      service.inkTimer = setTimeout(() => finishInk(service), 1050);
     }
-    card.open = true;
-    summary.setAttribute('aria-disabled', 'true');
+    service.card.open = true;
   }
 
   services.forEach(service => {
     service.summary.addEventListener('click', event => {
       event.preventDefault();
-      openService(service);
+      if (!service.card.open) { openService(service); return; }
+      service.autoHandled = true;
+      finishInk(service);
+      service.card.open = false;
     });
     service.card.addEventListener('focusin', event => {
       if (event.target !== service.summary && !service.summary.contains(event.target)) {
         // A fast tab to a service link must not land on visually hidden content.
-        service.card.removeAttribute('data-fh-ink');
+        finishInk(service);
       }
     });
   });
@@ -83,7 +93,7 @@
       lastServiceScroll = current;
       if (current < 1 || document.hidden) return;
       const trigger = innerHeight * (stackedServices.matches ? .52 : .78);
-      const arriving = services.filter(({ card }) => !card.open && card.getBoundingClientRect().top + 24 <= trigger);
+      const arriving = services.filter(({ card, autoHandled }) => !autoHandled && !card.open && card.getBoundingClientRect().top + 24 <= trigger);
       arriving.forEach(openService);
     });
   }
@@ -187,7 +197,7 @@
     // On phones wait until the title reaches the upper reading zone. Finish
     // the scroll-linked reveal before it can go under the sticky header.
     const mobile = stackedServices.matches;
-    const travel = mobile ? Math.min(80, Math.max(56, height * .09)) : Math.min(175, Math.max(95, height * .22));
+    const travel = mobile ? Math.min(120, Math.max(96, height * .09 + 40)) : Math.min(175, Math.max(95, height * .22));
     const read = mobile ? header.getBoundingClientRect().bottom + travel + 12 : height * .94;
     const topOf = item => (mobile ? item.node : item.anchor).getBoundingClientRect().top;
     const headingTimes = headings.map(item => clamp((read - topOf(item)) / travel));
@@ -229,7 +239,7 @@
       motionAllowed = allowed;
       if (!allowed) {
         setPhrase(0, false);
-        services.forEach(({ card }) => card.removeAttribute('data-fh-ink'));
+        services.forEach(finishInk);
       }
       schedulePhrase();
     }

@@ -184,10 +184,14 @@
     const height = innerHeight;
     const top = scrollY;
     const max = document.scrollingElement.scrollHeight - height;
-    const travel = Math.min(175, Math.max(95, height * .22));
-    const read = height * .94;
-    const headingTimes = headings.map(item => clamp((read - item.anchor.getBoundingClientRect().top) / travel));
-    const labelTimes = labels.map(item => clamp((read - item.anchor.getBoundingClientRect().top + 22) / (travel * .62)));
+    // On phones wait until the title reaches the upper reading zone. Finish
+    // the scroll-linked reveal before it can go under the sticky header.
+    const mobile = stackedServices.matches;
+    const travel = mobile ? Math.min(80, Math.max(56, height * .09)) : Math.min(175, Math.max(95, height * .22));
+    const read = mobile ? header.getBoundingClientRect().bottom + travel + 12 : height * .94;
+    const topOf = item => (mobile ? item.node : item.anchor).getBoundingClientRect().top;
+    const headingTimes = headings.map(item => clamp((read - topOf(item)) / travel));
+    const labelTimes = labels.map(item => clamp((read - topOf(item) + (mobile ? 0 : 22)) / (travel * .62)));
     const rail = axis.getBoundingClientRect();
     const railEnd = Math.max(rail.top, Math.min(rail.bottom, height * .61));
     const iconDistances = steps.map(({ icon }) => {

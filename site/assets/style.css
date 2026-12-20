@@ -661,6 +661,85 @@ p { margin: 0; }
   }
 }
 
+/* Mobile drawer: one shared navigation tree, presented in a native modal. */
+.rl-menu-dialog { display: none; }
+@media (max-width: 1000px) {
+  .rl-drawer-ready .top { border-bottom-color: transparent; }
+  .rl-drawer-ready .top.rl-top-scrolled {
+    background: color-mix(in srgb, var(--bg) 68%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .rl-drawer-ready .top-in { justify-content: center; min-height: 64px; }
+  .rl-drawer-ready .top .btn, .rl-drawer-ready .top #nav { display: none; }
+  .rl-drawer-ready .top-end { display: contents; }
+  .rl-drawer-ready .top .theme-toggle, .rl-menu-dialog > .theme-toggle {
+    position: absolute; inset-inline-end: max(10px, 3vw, env(safe-area-inset-left, 0px));
+  }
+  .rl-drawer-ready .top .menu-btn { position: absolute; inset-inline-start: max(10px, 3vw, env(safe-area-inset-right, 0px)); }
+  .rl-drawer-ready .menu-icon line { transform-box: view-box; }
+  .rl-drawer-ready .menu-icon line:first-child { transform-origin: 12px 6.5px; }
+  .rl-drawer-ready .menu-icon line:last-child { transform-origin: 12px 17.5px; }
+  .rl-drawer-ready .menu-btn[aria-expanded="true"] .menu-icon line:first-child { transform: translateY(5.5px) rotate(45deg); }
+  .rl-drawer-ready .menu-btn[aria-expanded="true"] .menu-icon line:nth-child(2) { opacity: 0; }
+  .rl-drawer-ready .menu-btn[aria-expanded="true"] .menu-icon line:last-child { transform: translateY(-5.5px) rotate(-45deg); }
+  html:has(.rl-menu-dialog[open]) { overflow: hidden; }
+  .rl-menu-dialog[open] {
+    display: block; position: fixed; inset: 0; inline-size: 100%; block-size: 100%;
+    max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0;
+    overflow: hidden; background: transparent; color: var(--ink);
+  }
+  .rl-menu-dialog::backdrop { background: transparent; }
+  .rl-drawer-close { position: absolute; top: var(--rl-drawer-button-top); right: var(--rl-drawer-button-right); }
+  .rl-menu-dialog > .theme-toggle { top: var(--rl-drawer-button-top); }
+  .rl-drawer-shade {
+    position: absolute; inset: var(--rl-drawer-top) 0 0; background: #10272b58;
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0;
+  }
+  html[data-theme="dark"] .rl-drawer-shade { background: #03111394; }
+  .rl-drawer-pane {
+    position: absolute; inset: var(--rl-drawer-top) 0 0 auto;
+    inline-size: min(clamp(11.5rem, 56vw, 34rem), calc(100% - 3.75rem));
+    padding: clamp(12px, 3vw, 28px) clamp(14px, 4vw, 38px) max(24px, env(safe-area-inset-bottom, 0px));
+    border-inline-end: 1px solid var(--brass); background: var(--surface);
+    background: linear-gradient(155deg, var(--surface), var(--bg));
+    box-shadow: -14px 0 34px #10272b30; transform: translateX(100%);
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  }
+  .rl-menu-dialog.rl-menu-entered .rl-drawer-shade { opacity: 1; }
+  .rl-menu-dialog.rl-menu-entered .rl-drawer-pane { transform: none; }
+  .rl-menu-dialog #nav > ul { list-style: none; margin: 0; padding: 0; }
+  .rl-menu-dialog #nav > ul > li { border-block-end: 1px solid var(--line); opacity: 0; transform: translateX(12px); }
+  .rl-menu-dialog.rl-menu-entered #nav > ul > li { opacity: 1; transform: none; }
+  .rl-menu-dialog #nav a, .rl-menu-dialog #nav .sub-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 9px; inline-size: 100%;
+    min-block-size: 50px; padding: 8px 2px; text-align: start; overflow-wrap: anywhere;
+    border: 0; background: transparent; color: var(--ink); text-decoration: none;
+    font: 700 clamp(1.16rem, 2.8vw, 1.6rem)/1.2 var(--serif); cursor: pointer;
+  }
+  .rl-menu-dialog #nav .sub-btn::after { flex: none; margin-inline-end: 3px; }
+  .rl-menu-dialog #nav a[aria-current], .rl-menu-dialog #nav a:hover, .rl-menu-dialog #nav .sub-btn:hover { color: var(--focus); }
+  .rl-menu-dialog .has-sub > .sub { position: static; margin: 0 0 10px; padding: 0 0 0 3px; min-width: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+  .rl-menu-dialog .has-sub > .sub a { min-block-size: 44px; padding-inline-start: 10px; font: 600 .98rem/1.25 var(--sans); }
+  .rl-menu-dialog #nav :focus-visible { outline-offset: -2px; }
+  .rl-menu-dialog.rl-menu-closing #nav { pointer-events: none; }
+}
+@media (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  html.rl-drawer-ready:not(.asw-stop-animations, .rl-menu-motion-off) .menu-icon line { transition: transform .26s cubic-bezier(.22,1,.36,1), opacity .18s ease; }
+  html:not(.asw-stop-animations, .rl-menu-motion-off) .rl-drawer-shade { transition: opacity .23s ease; }
+  html:not(.asw-stop-animations, .rl-menu-motion-off) .rl-drawer-pane { transition: transform .30s cubic-bezier(.22,1,.36,1); }
+  html:not(.asw-stop-animations, .rl-menu-motion-off) .rl-menu-dialog #nav > ul > li { transition: opacity .25s ease, transform .27s cubic-bezier(.22,1,.36,1); }
+  html:not(.asw-stop-animations, .rl-menu-motion-off) .rl-menu-dialog.rl-menu-entered #nav > ul > li { transition-delay: calc(60ms + var(--rl-link-order, 0) * 45ms); }
+  .rl-menu-dialog #nav > ul > li:nth-child(2) { --rl-link-order: 1; }
+  .rl-menu-dialog #nav > ul > li:nth-child(3) { --rl-link-order: 2; }
+  .rl-menu-dialog #nav > ul > li:nth-child(4) { --rl-link-order: 3; }
+  .rl-menu-dialog #nav > ul > li:nth-child(5) { --rl-link-order: 4; }
+  html:not(.asw-stop-animations, .rl-menu-motion-off) .rl-menu-dialog.rl-menu-keyboard:not(.rl-menu-closing) :is(.rl-drawer-pane, #nav > ul > li) { transition: none; }
+}
+@media (max-width: 1000px) and (forced-colors: active) {
+  .rl-drawer-pane { border-color: CanvasText; background: Canvas; }
+}
+
 /* Breadcrumb + page head */
 .crumbs { font-size: .95rem; color: var(--muted); padding-top: 22px; }
 .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
@@ -1605,26 +1684,26 @@ html[data-theme="dark"] .brand-img.logo-dark { display: block; }
 /* בלי רקע בכל מצב (גם ריחוף) — הכפתור תמיד בגוון ההאדר; טבעת המיקוד למקלדת נשארת */
 .theme-toggle { -webkit-tap-highlight-color: transparent; }
 .theme-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-/* מתג שמש/ירח (דוגמת Uiverse, Type-Delta, MIT): CSS בלבד, מונע מ-aria-pressed */
-.theme-toggle .tt-icon { position: absolute; inset: 0; margin: auto; transition: transform .4s ease; transform: rotate(40deg); }
-.theme-toggle .sunMoon { transform-origin: center center; transition: inherit; transform: scale(1); }
+/* Draw the icon from the document theme, including before nav.js loads. */
+.theme-toggle .tt-icon { position: absolute; inset: 0; margin: auto; transform: rotate(40deg); }
+.theme-toggle .sunMoon { transform-origin: center center; transform: scale(1); }
 .theme-toggle .sunRay { transform-origin: center center; transform: scale(0); }
-.theme-toggle .tt-icon mask > circle { transition: transform .64s cubic-bezier(0.41, 0.64, 0.32, 1.575); transform: translate(0px, 0px); }
-.theme-toggle .sunRay2 { animation-delay: .05s !important; }
-.theme-toggle .sunRay3 { animation-delay: .1s !important; }
-.theme-toggle .sunRay4 { animation-delay: .17s !important; }
-.theme-toggle .sunRay5 { animation-delay: .29s !important; }
-.theme-toggle[aria-pressed="true"] .tt-icon { transform: rotate(90deg); }
-.theme-toggle[aria-pressed="true"] .tt-icon mask > circle { transform: translate(16px, -3px); }
-.theme-toggle[aria-pressed="true"] .sunMoon { transform: scale(0.55); }
-.theme-toggle[aria-pressed="true"] .sunRay { animation: showRay1832 .4s ease 0s 1 forwards; }
-@keyframes showRay1832 { 0% { transform: scale(0); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) {
-  .theme-toggle .tt-icon, .theme-toggle .sunMoon, .theme-toggle .tt-icon mask > circle { transition: none; }
-  .theme-toggle[aria-pressed="true"] .sunRay { animation: none; transform: scale(1); }
+.theme-toggle .tt-icon mask > circle { transform: translate(0px, 0px); }
+html[data-theme="dark"] .theme-toggle .tt-icon { transform: rotate(90deg); }
+html[data-theme="dark"] .theme-toggle .tt-icon mask > circle { transform: translate(16px, -3px); }
+html[data-theme="dark"] .theme-toggle .sunMoon { transform: scale(0.55); }
+html[data-theme="dark"] .theme-toggle .sunRay { transform: scale(1); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.asw-stop-animations) .theme-toggle.tt-animate .tt-icon,
+  html:not(.asw-stop-animations) .theme-toggle.tt-animate .sunMoon { transition: transform .4s ease; }
+  html:not(.asw-stop-animations) .theme-toggle.tt-animate .tt-icon mask > circle { transition: transform .64s cubic-bezier(0.41, 0.64, 0.32, 1.575); }
+  html[data-theme="dark"]:not(.asw-stop-animations) .theme-toggle.tt-animate .sunRay { animation: showRay1832 .4s ease 0s 1 both; }
+  .theme-toggle.tt-animate .sunRay2 { animation-delay: .05s !important; }
+  .theme-toggle.tt-animate .sunRay3 { animation-delay: .1s !important; }
+  .theme-toggle.tt-animate .sunRay4 { animation-delay: .17s !important; }
+  .theme-toggle.tt-animate .sunRay5 { animation-delay: .29s !important; }
 }
-html.asw-stop-animations .theme-toggle .tt-icon, html.asw-stop-animations .theme-toggle .sunMoon, html.asw-stop-animations .theme-toggle .tt-icon mask > circle { transition: none; }
-html.asw-stop-animations .theme-toggle[aria-pressed="true"] .sunRay { animation: none; transform: scale(1); }
+@keyframes showRay1832 { 0% { transform: scale(0); } 100% { transform: scale(1); } }
 
 
 /* Review fixes: visible controls, keyboard contrast and complete motion stop. */

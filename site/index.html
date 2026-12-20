@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<script src="/assets/js/consent.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>רחל לסקר | סוכנת פנסיונית עצמאית בבית שמש ובכל הארץ</title>
@@ -12,6 +11,29 @@
 <meta name="google-site-verification" content="CQfoxdR05vjDiMV98u25dcT4WCKQphqNp4K8wr6f78I" />
 <meta name="google-site-verification" content="a_yKQvhAj1AaizKGbzu6jXRj-PUPgP3on43etVM9HxA" />
 <meta name="theme-color" content="#14393D">
+<style>html{background:#F2F5F3}html[data-theme="dark"]{background:#0C1F22}</style>
+<script>
+/* אתחול ערכת הנושא (בהיר/כהה) - רץ בראש כל עמוד לפני הציור הראשון כדי למנוע הבהוב:
+   בחירה ידנית במתג הכותרת נשמרת ב-localStorage ('rl-theme'); בלעדיה נקבע לפי העדפת המכשיר,
+   ושינוי העדפת המכשיר מתעדכן אוטומטית כל עוד לא נשמרה בחירה ידנית. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function manual() {
+    try { var t = localStorage.getItem('rl-theme'); return (t === 'light' || t === 'dark') ? t : null; } catch (_) { return null; }
+  }
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0C1F22' : '#14393D');
+    root.dispatchEvent(new Event('rl:themechange'));
+  }
+  applyTheme(manual() || (mq && mq.matches ? 'dark' : 'light'));
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (!manual()) applyTheme(mq.matches ? 'dark' : 'light'); });
+})();
+</script>
+<script src="/assets/js/consent.js" defer></script>
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="רחל לסקר">
 <meta property="og:title" content="רחל לסקר | סוכנת פנסיונית עצמאית בבית שמש ובכל הארץ"><meta property="og:description" content="מחפשים סוכן ביטוח פנסיוני? רחל לסקר, סוכנת פנסיונית עצמאית מבית שמש. בדיקת פנסיה וחיסכון, ביטוח חיים ובריאות, קרן השתלמות וקופות גמל. שירות אישי בכל הארץ, בטלפון, בוואטסאפ ובזום."><meta property="og:url" content="https://www.lasker-insurances.com/">
 <meta property="og:image" content="https://www.lasker-insurances.com/assets/og-image.jpg"><meta property="og:image:alt" content="רחל לסקר, סוכנת פנסיונית">
@@ -23,12 +45,29 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500;700&family=Noto+Sans+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+<script>
+if (typeof Element.prototype.animate === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  var bootHomeMotion = true;
+  try {
+    var homeASW = JSON.parse(localStorage.getItem('asw-user-settings'));
+    bootHomeMotion = !(homeASW && homeASW.states && homeASW.states['stop-animations']);
+  } catch (_) {}
+  if (bootHomeMotion) {
+    document.documentElement.classList.add('fh-motion-pending');
+    window.addEventListener('load', function () { document.documentElement.classList.remove('fh-motion-pending'); }, { once: true });
+  }
+}
+</script>
+<link rel="preload" href="/assets/fonts/ElliniaCLM-Light.otf" as="font" type="font/otf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500;700&family=Noto+Sans+Hebrew:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500;700&family=Noto+Sans+Hebrew:wght@400;600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/figma-home-selected.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","priceRange":"ללא עלות לשיחה ראשונה","@id":"https://www.lasker-insurances.com/#agency","name":"רחל לסקר, סוכנת פנסיונית","url":"https://www.lasker-insurances.com/","image":"https://www.lasker-insurances.com/assets/portrait.jpg","logo":"https://www.lasker-insurances.com/assets/logo.png","telephone":"+972559535605","email":"rl0548479120@gmail.com","description":"סוכנת פנסיונית עצמאית מבית שמש: בדיקת פנסיה וחיסכון, ביטוח חיים ובריאות, קרן השתלמות וקופות גמל. שירות בכל הארץ.","address":{"@type":"PostalAddress","addressLocality":"בית שמש","addressCountry":"IL"},"areaServed":{"@type":"Country","name":"ישראל"},"founder":{"@type":"Person","name":"רחל לסקר","jobTitle":"סוכנת פנסיונית"},"sameAs":["https://www.linkedin.com/in/%D7%A8%D7%97%D7%9C-%D7%9C%D7%A1%D7%A7%D7%A8-348774404/","https://www.google.com/search?kgmid=/g/11z_ngbkgy"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"18:00"}],"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"רישיון סוכן פנסיוני","identifier":"L-00139348"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "האם צריך להגיע למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "לא. רוב השירות ניתן מרחוק, בטלפון, בוואטסאפ ובזום, והחתימות נעשות דיגיטלית. אם אתם באזור בית שמש ונוח לכם להיפגש, אפשר לתאם."}}, {"@type": "Question", "name": "כמה עולה השירות?", "acceptedAnswer": {"@type": "Answer", "text": "השיחה והבדיקה הראשונית ללא עלות וללא התחייבות. כמו סוכנים אחרים בתחום, אני מקבלת עמלה מהחברה על מוצר שנרכש דרכי, ואני מציגה זאת בשקיפות מראש."}}, {"@type": "Question", "name": "מה זה אומר שאת סוכנת עצמאית?", "acceptedAnswer": {"@type": "Answer", "text": "אני לא קשורה לחברת ביטוח אחת. אני עובדת מול כל החברות, ולכן יכולה להשוות ולהמליץ על מה שמתאים לכם."}}, {"@type": "Question", "name": "איך בוחרים סוכן ביטוח פנסיוני?", "acceptedAnswer": {"@type": "Answer", "text": "כדאי לבדוק שהסוכן או הסוכנת עצמאיים ולא קשורים לחברה אחת, שמשווים בין כמה חברות לפני ההמלצה, ושמסבירים בשקיפות איך הם מתוגמלים. אני עובדת בדיוק ככה: בודקת מה יש לכם היום, משווה בין החברות, ומסבירה מראש שהעמלה מגיעה מהחברה על מוצר שנרכש דרכי. לרשימת הבדיקות המלאה ראו את המדריך באתר: איך מזהים סוכן ביטוח מומלץ."}}, {"@type": "Question", "name": "מה צריך להכין לפני השיחה הראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "שום דבר מיוחד. בהמשך, באישורכם, אאתר את הביטוחים והחסכונות הקיימים שלכם ונעבור עליהם יחד."}}, {"@type": "Question", "name": "מה קורה עם הפרטים שלי?", "acceptedAnswer": {"@type": "Answer", "text": "הפרטים משמשים ליצירת קשר איתכם בנוגע לפנייה בלבד. פרטים נוספים על מה נאסף ולמי מועבר מופיעים במדיניות הפרטיות."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.lasker-insurances.com/#website","name":"רחל לסקר","alternateName":"רחל לסקר ביטוח פנסיה פיננסים","url":"https://www.lasker-insurances.com/","inLanguage":"he"}</script>
 </head>
-<body>
+<body class="figma-home">
 <a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header class="top">
   <div class="wrap top-in">
@@ -52,13 +91,19 @@
 </header>
 <main id="main">
 
-  <section class="hero" aria-labelledby="h1">
-    <div class="wrap hero-grid">
+  <section class="hero fh-hero" aria-labelledby="h1">
+    <div class="wrap fh-hero-grid">
       <div>
-        <h1 id="h1">סוכנת פנסיונית עצמאית: עושה סדר בביטוח ובפנסיה שלכם</h1>
+        <p class="fh-eyebrow"><span aria-hidden="true"></span>רחל לסקר סוכנת פנסיונית עצמאית</p>
+        <h1 id="h1">
+          <span class="sr">עושה סדר בביטוח שלכם, בעתיד שלכם, בפנסיה שלכם</span>
+          <span class="fh-hero-live" aria-hidden="true">עושה סדר<span class="fh-phrases">
+            <span data-active>בביטוח שלכם</span><span>בעתיד שלכם</span><span>בפנסיה שלכם</span>
+          </span></span>
+        </h1>
         <p class="sub">אני רחל לסקר, <b>סוכנת פנסיונית עצמאית מבית שמש</b>. אני בודקת מה יש לכם היום, משווה בין כל החברות ומתאימה פתרון לצרכים שלכם. בטלפון, בוואטסאפ או בזום, בכל הארץ.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://wa.me/972559535605?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A8%D7%97%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%94%20%D7%A7%D7%A6%D7%A8%D7%94." rel="noopener" target="_blank"><svg aria-hidden="true" class="wa-btn-icon" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.64C9.36 7.64 9.09 7.7 8.87 7.95C8.65 8.19 8.04 8.76 8.04 9.94C8.04 11.11 8.9 12.24 9.01 12.4C9.13 12.56 10.66 14.91 13 15.93C13.56 16.17 14 16.33 14.34 16.44C14.9 16.62 15.41 16.59 15.82 16.53C16.27 16.46 17.21 15.96 17.41 15.41C17.61 14.85 17.61 14.38 17.55 14.28C17.49 14.18 17.33 14.12 17.08 14C16.83 13.88 15.61 13.28 15.38 13.2C15.16 13.11 15 13.07 14.83 13.32C14.66 13.57 14.18 14.12 14.04 14.29C13.89 14.46 13.75 14.48 13.5 14.36C13.25 14.23 12.46 13.97 11.53 13.14C10.8 12.49 10.31 11.68 10.17 11.43C10.03 11.18 10.15 11.05 10.28 10.92C10.39 10.81 10.53 10.63 10.66 10.48C10.79 10.33 10.83 10.22 10.91 10.06C11 9.89 10.95 9.75 10.89 9.63C10.83 9.5 10.34 8.3 10.14 7.81C9.94 7.32 9.74 7.39 9.58 7.38L9.53 7.64Z"></path></svg><span>דברו איתי בוואטסאפ</span><span class="sr"> (נפתח בחלון חדש)</span></a>
+          <a class="btn btn-brass" href="https://wa.me/972559535605?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A8%D7%97%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%94%20%D7%A7%D7%A6%D7%A8%D7%94." rel="noopener" target="_blank"><svg aria-hidden="true" class="wa-btn-icon" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.64C9.36 7.64 9.09 7.7 8.87 7.95C8.65 8.19 8.04 8.76 8.04 9.94C8.04 11.11 8.9 12.24 9.01 12.4C9.13 12.56 10.66 14.91 13 15.93C13.56 16.17 14 16.33 14.34 16.44C14.9 16.62 15.41 16.59 15.82 16.53C16.27 16.46 17.21 15.96 17.41 15.41C17.61 14.85 17.61 14.38 17.55 14.28C17.49 14.18 17.33 14.12 17.08 14C16.83 13.88 15.61 13.28 15.38 13.2C15.16 13.11 15 13.07 14.83 13.32C14.66 13.57 14.18 14.12 14.04 14.29C13.89 14.46 13.75 14.48 13.5 14.36C13.25 14.23 12.46 13.97 11.53 13.14C10.8 12.49 10.31 11.68 10.17 11.43C10.03 11.18 10.15 11.05 10.28 10.92C10.39 10.81 10.53 10.63 10.66 10.48C10.79 10.33 10.83 10.22 10.91 10.06C11 9.89 10.95 9.75 10.89 9.63C10.83 9.5 10.34 8.3 10.14 7.81C9.94 7.32 9.74 7.39 9.58 7.38L9.53 7.64Z"></path></svg><span>דברו איתי בוואטסאפ</span><span class="sr"> (נפתח בחלון חדש)</span></a>
           <a class="btn btn-ghost" href="tel:+972559535605">התקשרו עכשיו</a>
         </div>
         <p class="fine">שיחה ובדיקה ראשונית ללא עלות וללא התחייבות.</p>
@@ -154,7 +199,8 @@
   <section class="sec" id="start" aria-labelledby="quiz-h">
     <div class="wrap quiz-wrap">
       <div>
-        <h2 class="sec-h" id="quiz-h">איפה כדאי להתחיל?</h2>
+        <p class="fh-chapter" data-fh-label><span>נקודת פתיחה</span></p>
+      <h2 class="sec-h" id="quiz-h" data-fh-heading>איפה כדאי להתחיל?</h2>
         <p class="lead">שלוש שאלות קצרות, וקבלו כיוון ראשון לנושא שהכי כדאי לבדוק אצלכם.</p>
       </div>
       <div class="panel quiz">
@@ -170,52 +216,50 @@
     </div>
   </section>
 
-  <section class="sec" style="padding-top:0" id="services" aria-labelledby="svc-h">
-    <div class="wrap">
-      <h2 class="sec-h" id="svc-h">במה אני מטפלת</h2>
-      <div class="svc-group">
-      <h3 class="svc-cat">פנסיה וחיסכון פנסיוני</h3>
-      <div class="svc">
+  <section class="sec fh-services" id="services" aria-labelledby="svc-h"><div class="wrap">
+    <div class="fh-section-lead"><div><p class="fh-chapter" data-fh-label><span>תחומי התמחות</span></p><h2 class="sec-h" id="svc-h" data-fh-heading>במה אני מטפלת</h2></div><p>פנסיה, ביטוח וחיסכון בשפה פשוטה. בחרו תחום כדי לראות מה אפשר לבדוק יחד.</p></div>
+    <div class="fh-services-grid">
+        <details class="fh-service">
+          <summary><h3><span class="fh-service-meta"><span class="fh-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path pathLength="1" d="M4 18h16M7 15v-4m5 4V6m5 9V9"/></svg></span></span><span class="fh-service-name">פנסיה וחיסכון פנסיוני<span class="fh-plus" aria-hidden="true">+</span></span></h3></summary>
+          <div class="fh-service-fold"><div class="fh-service-clip"><div class="fh-service-body"><p>להבין מה נצבר, איפה הכסף נמצא ומה כדאי לבדוק.</p><div class="svc">
         <a href="/pension/"><h4>בדיקת פנסיה</h4><p>איתור קרנות וצבירות, דמי ניהול, מסלולים וכיסויים.</p><span class="go" aria-hidden="true">לפרטים</span></a>
         <a href="/study-fund/"><h4>קרן השתלמות</h4><p>חיסכון לטווח בינוני עם הטבות מס בתנאים מסוימים.</p><span class="go" aria-hidden="true">לפרטים</span></a>
         <a href="/gemel/"><h4>קופת גמל</h4><p>חיסכון עם מסלול השקעה לבחירה, בלי ביטוח כלול.</p><span class="go" aria-hidden="true">לפרטים</span></a>
         <a href="/managers-insurance/"><h4>ביטוח מנהלים</h4><p>חיסכון פנסיוני דרך חברת ביטוח, לשכירים ולעצמאים.</p><span class="go" aria-hidden="true">לפרטים</span></a>
         <a href="/investment-gemel/"><h4>קופת גמל להשקעה</h4><p>חיסכון גמיש לטווח ארוך, בנוסף לפנסיה.</p><span class="go" aria-hidden="true">לפרטים</span></a>
-      </div>
-      </div>
-      <div class="svc-group">
-      <h3 class="svc-cat">ביטוח חיים ובריאות</h3>
-      <div class="svc">
+      </div></div></div></div>
+        </details>
+        <details class="fh-service">
+          <summary><h3><span class="fh-service-meta"><span class="fh-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path pathLength="1" d="M12 20s6-3 6-8V6l-6-2-6 2v6c0 5 6 8 6 8Zm-2-8 1.5 1.5 3.5-4"/></svg></span></span><span class="fh-service-name">ביטוח חיים ובריאות<span class="fh-plus" aria-hidden="true">+</span></span></h3></summary>
+          <div class="fh-service-fold"><div class="fh-service-clip"><div class="fh-service-body"><p>לבחון את הכיסויים הקיימים ולהבין מה מתאים למשפחה.</p><div class="svc">
         <a href="/life-insurance/"><h4>ביטוח חיים</h4><p>כיסוי למשפחה בגובה שמתאים, בלי כפילויות.</p><span class="go" aria-hidden="true">לפרטים</span></a>
         <a href="/health-insurance/"><h4>ביטוח בריאות</h4><p>סדר בין שב״ן, ביטוח מעסיק ופוליסה פרטית.</p><span class="go" aria-hidden="true">לפרטים</span></a>
         <a href="/critical-illness/"><h4>ביטוח מחלות קשות</h4><p>פיצוי כספי מוסכם מראש כשמתרחשת מחלה שמופיעה בפוליסה.</p><span class="go" aria-hidden="true">לפרטים</span></a>
         <a href="/personal-accident/"><h4>ביטוח תאונות אישיות</h4><p>מענה כלכלי כשתאונה פוגעת במבוטח, כולל נכות מתאונה.</p><span class="go" aria-hidden="true">לפרטים</span></a>
-      </div>
-      </div>
-      <div class="svc-group">
-      <h3 class="svc-cat">עצמאים והכנה לפרישה</h3>
-      <div class="svc">
+      </div></div></div></div>
+        </details>
+        <details class="fh-service">
+          <summary><h3><span class="fh-service-meta"><span class="fh-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path pathLength="1" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm3-12-2 4-4 2 2-4 4-2Z"/></svg></span></span><span class="fh-service-name">עצמאים והכנה לפרישה<span class="fh-plus" aria-hidden="true">+</span></span></h3></summary>
+          <div class="fh-service-fold"><div class="fh-service-clip"><div class="fh-service-body"><p>לתכנן את הצעד הבא בעסק או לקראת הפרישה.</p><div class="svc">
         <a href="/self-employed/"><h4>פנסיה וביטוח לעצמאים</h4><p>פנסיה, אובדן כושר עבודה וקרן השתלמות לעצמאים.</p><span class="go" aria-hidden="true">לפרטים</span></a>
         <a href="/retirement-planning/"><h4>הכנה לפרישה</h4><p>להבין את התמונה לפני ההחלטות הגדולות.</p><span class="go" aria-hidden="true">לפרטים</span></a>
-      </div>
-      </div>
+      </div></div></div></div>
+        </details>
     </div>
-  </section>
+  </div></section>
 
-  <section class="sec" style="padding-top:0" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <h2 class="sec-h" id="how-h">שלושה צעדים לשקט נפשי</h2>
-      <ol class="steps">
-        <li><span class="n" aria-hidden="true">1</span><h3>שיחה קצרה</h3><p>נקבע זמן נוח, בטלפון, בוואטסאפ או בזום. אשמע מה חשוב לכם ומה המצב היום.</p></li>
-        <li><span class="n" aria-hidden="true">2</span><h3>בדיקה והשוואה</h3><p>באישורכם אאתר את הביטוחים והחסכונות שיש לכם, ואשווה בין החברות.</p></li>
-        <li><span class="n" aria-hidden="true">3</span><h3>תמונה ברורה והמלצה</h3><p>תקבלו הסבר בשפה פשוטה: מה כדאי לשנות, מה כדאי להשאיר, ואם תרצו, ליווי גם בהמשך.</p></li>
-      </ol>
-    </div>
-  </section>
+  <section class="sec fh-process" id="how" aria-labelledby="how-h"><div class="wrap fh-process-grid">
+    <div class="fh-process-title"><p class="fh-chapter" data-fh-label><span>איך זה עובד</span></p><h2 class="sec-h" id="how-h" data-fh-heading>שלושה צעדים<br><span class="fh-process-accent">לשקט נפשי</span></h2></div>
+    <ol class="fh-steps">
+      <li><div class="fh-step-meta"><span class="fh-glyph" aria-hidden="true"><svg class="fh-step-ring" viewBox="0 0 52 52" fill="none" focusable="false"><circle cx="26" cy="26" r="25" pathLength="1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path pathLength="1" d="M4 5h16v11H9l-5 3V5Zm4 5h8m-8 3h5"/></svg></span><bdi class="fh-step-number" aria-hidden="true">01</bdi></div><h3>שיחה קצרה</h3><p>נקבע זמן נוח, בטלפון, בוואטסאפ או בזום. אשמע מה חשוב לכם ומה המצב היום.</p></li>
+      <li><div class="fh-step-meta"><span class="fh-glyph" aria-hidden="true"><svg class="fh-step-ring" viewBox="0 0 52 52" fill="none" focusable="false"><circle cx="26" cy="26" r="25" pathLength="1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path pathLength="1" d="M5 4h14v16H5V4Zm4 8 2 2 4-5"/></svg></span><bdi class="fh-step-number" aria-hidden="true">02</bdi></div><h3>בדיקה והשוואה</h3><p>באישורכם אאתר את הביטוחים והחסכונות שיש לכם, ואשווה בין החברות.</p></li>
+      <li><div class="fh-step-meta"><span class="fh-glyph" aria-hidden="true"><svg class="fh-step-ring" viewBox="0 0 52 52" fill="none" focusable="false"><circle cx="26" cy="26" r="25" pathLength="1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path pathLength="1" d="M12 3v18M3 12h18m-4.5-4.5-9 9m0-9 9 9"/></svg></span><bdi class="fh-step-number" aria-hidden="true">03</bdi></div><h3>תמונה ברורה והמלצה</h3><p>תקבלו הסבר בשפה פשוטה: מה כדאי לשנות, מה כדאי להשאיר, ואם תרצו, ליווי גם בהמשך.</p></li>
+    </ol>
+  </div></section>
 
-  <section class="sec" style="padding-top:0" id="who" aria-labelledby="who-h">
+  <section class="sec" id="who" aria-labelledby="who-h">
     <div class="wrap">
-      <h2 class="sec-h" id="who-h">לכל שלב בחיים יש צרכים אחרים</h2>
+      <h2 class="sec-h" id="who-h" data-fh-heading>לכל שלב בחיים יש צרכים אחרים</h2>
       <div class="aud">
         <div class="aud-row"><h3>משפחות צעירות</h3><p>הגנה על המשפחה: ביטוח חיים, ביטוח בריאות וכיסוי למקרה של מחלה או תאונה, בלי לשלם על מה שלא צריך.</p></div>
         <div class="aud-row"><h3>שכירים</h3><p>בדיקת הפנסיה והחיסכון: דמי ניהול, כיסויים ומסלולים. לפעמים שינוי קטן עושה הבדל גדול לאורך השנים.</p></div>
@@ -227,7 +271,8 @@
 
   <section class="sec" style="padding-top:0" id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <h2 id="about-h" class="quote">מאחורי כל פוליסה ותוכנית פנסיונית עומד אדם, משפחה ועתיד שחשוב לשמור עליו.</h2>
+      <p class="fh-chapter" data-fh-label><span>נעים להכיר</span></p>
+      <h2 id="about-h" data-fh-heading class="quote">מאחורי כל פוליסה ותוכנית פנסיונית עומד אדם, משפחה ועתיד שחשוב לשמור עליו.</h2>
       <div class="about-grid">
         <div>
           <p>נעים להכיר, אני רחל לסקר, סוכנת פנסיונית בתחום הביטוח, הפנסיה והפיננסים, עם ניסיון של כ־10 שנים.</p>
@@ -245,7 +290,7 @@
 
   <section class="sec" style="padding-top:0" id="reviews" aria-labelledby="rev-h">
     <div class="wrap">
-      <h2 class="sec-h rev-h" id="rev-h">לקוחות מספרים</h2>
+      <h2 class="sec-h rev-h" id="rev-h" data-fh-heading>לקוחות מספרים</h2>
       <p class="lead">חוות דעת שפורסמו ב-Google על השירות שלי.</p>
     </div>
     <div class="marquee marquee-single marquee-rev" dir="ltr" tabindex="0" role="region" aria-label="ביקורות לקוחות שפורסמו ב-Google">
@@ -504,7 +549,8 @@
 
   <section class="sec band" aria-labelledby="tools-h">
     <div class="wrap">
-      <h2 class="sec-h tools-h2" id="tools-h"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg><span>נסו בעצמכם: מחשבונים להמחשה</span></h2>
+      <p class="fh-chapter" data-fh-label><span>כלים וחישובים</span></p>
+      <h2 class="sec-h tools-h2" id="tools-h" data-fh-heading><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg><span>נסו בעצמכם: מחשבונים להמחשה</span></h2>
       <p class="lead">כמה זה משנה? שלושה כלים שמראים איך זמן, דמי ניהול והפקדות משפיעים על החיסכון.</p>
       <div class="tiles">
         <a href="/tools/management-fees/"><svg class="tile-ico" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.2 14.8l5.6-5.6"/><circle cx="9.6" cy="9.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.4" cy="14.4" r="1.1" fill="currentColor" stroke="none"/></svg><h3>השפעת דמי ניהול</h3><p>השוו שני תרחישים וראו את ההפרש בצבירה.</p></a>
@@ -516,10 +562,11 @@
   </section>
 
   <section class="sec" aria-labelledby="home-faq-h"><div class="wrap">
-  <h2 class="sec-h" id="home-faq-h">שאלות נפוצות</h2><div class="faq"><details><summary>האם צריך להגיע למשרד?</summary><p>לא. רוב השירות ניתן מרחוק, בטלפון, בוואטסאפ ובזום, והחתימות נעשות דיגיטלית. אם אתם באזור בית שמש ונוח לכם להיפגש, אפשר לתאם.</p></details><details><summary>כמה עולה השירות?</summary><p>השיחה והבדיקה הראשונית ללא עלות וללא התחייבות. כמו סוכנים אחרים בתחום, אני מקבלת עמלה מהחברה על מוצר שנרכש דרכי, ואני מציגה זאת בשקיפות מראש.</p></details><details><summary>מה זה אומר שאת סוכנת עצמאית?</summary><p>אני לא קשורה לחברת ביטוח אחת. אני עובדת מול כל החברות, ולכן יכולה להשוות ולהמליץ על מה שמתאים לכם.</p></details><details><summary>איך בוחרים סוכן ביטוח פנסיוני?</summary><p>כדאי לבדוק שהסוכן או הסוכנת עצמאיים ולא קשורים לחברה אחת, שמשווים בין כמה חברות לפני ההמלצה, ושמסבירים בשקיפות איך הם מתוגמלים. אני עובדת בדיוק ככה: בודקת מה יש לכם היום, משווה בין החברות, ומסבירה מראש שהעמלה מגיעה מהחברה על מוצר שנרכש דרכי. לרשימת הבדיקות המלאה: <a href="/blog/recommended-insurance-agent/">איך מזהים סוכן ביטוח מומלץ</a>.</p></details><details><summary>מה צריך להכין לפני השיחה הראשונה?</summary><p>שום דבר מיוחד. בהמשך, באישורכם, אאתר את הביטוחים והחסכונות הקיימים שלכם ונעבור עליהם יחד.</p></details><details><summary>מה קורה עם הפרטים שלי?</summary><p>הפרטים משמשים ליצירת קשר איתכם בנוגע לפנייה בלבד. פרטים נוספים על מה נאסף ולמי מועבר מופיעים ב<a href="/privacy-policy/">מדיניות הפרטיות</a>.</p></details></div></div></section><section class="sec band" id="contact" aria-labelledby="home-h">
+  <h2 class="sec-h" id="home-faq-h" data-fh-heading>שאלות נפוצות</h2><div class="faq"><details><summary>האם צריך להגיע למשרד?</summary><p>לא. רוב השירות ניתן מרחוק, בטלפון, בוואטסאפ ובזום, והחתימות נעשות דיגיטלית. אם אתם באזור בית שמש ונוח לכם להיפגש, אפשר לתאם.</p></details><details><summary>כמה עולה השירות?</summary><p>השיחה והבדיקה הראשונית ללא עלות וללא התחייבות. כמו סוכנים אחרים בתחום, אני מקבלת עמלה מהחברה על מוצר שנרכש דרכי, ואני מציגה זאת בשקיפות מראש.</p></details><details><summary>מה זה אומר שאת סוכנת עצמאית?</summary><p>אני לא קשורה לחברת ביטוח אחת. אני עובדת מול כל החברות, ולכן יכולה להשוות ולהמליץ על מה שמתאים לכם.</p></details><details><summary>איך בוחרים סוכן ביטוח פנסיוני?</summary><p>כדאי לבדוק שהסוכן או הסוכנת עצמאיים ולא קשורים לחברה אחת, שמשווים בין כמה חברות לפני ההמלצה, ושמסבירים בשקיפות איך הם מתוגמלים. אני עובדת בדיוק ככה: בודקת מה יש לכם היום, משווה בין החברות, ומסבירה מראש שהעמלה מגיעה מהחברה על מוצר שנרכש דרכי. לרשימת הבדיקות המלאה: <a href="/blog/recommended-insurance-agent/">איך מזהים סוכן ביטוח מומלץ</a>.</p></details><details><summary>מה צריך להכין לפני השיחה הראשונה?</summary><p>שום דבר מיוחד. בהמשך, באישורכם, אאתר את הביטוחים והחסכונות הקיימים שלכם ונעבור עליהם יחד.</p></details><details><summary>מה קורה עם הפרטים שלי?</summary><p>הפרטים משמשים ליצירת קשר איתכם בנוגע לפנייה בלבד. פרטים נוספים על מה נאסף ולמי מועבר מופיעים ב<a href="/privacy-policy/">מדיניות הפרטיות</a>.</p></details></div></div></section><section class="sec band" id="contact" aria-labelledby="home-h">
   <div class="wrap contact-grid">
     <div>
-      <h2 class="sec-h" id="home-h">העתיד שלכם חשוב לי. יחד נדאג לו כבר היום.</h2>
+      <p class="fh-chapter" data-fh-label><span>צור קשר</span></p>
+      <h2 class="sec-h" id="home-h" data-fh-heading>העתיד שלכם חשוב לי. יחד נדאג לו כבר היום.</h2>
       <p class="lead">השאירו פרטים ואחזור אליכם, או פנו אליי ישירות.</p>
       <div class="direct">
         <a class="tel" href="tel:+972559535605"><span class="ltr">055-953-5605</span></a>
@@ -584,6 +631,7 @@
 <script src="/assets/js/forms.js" defer></script>
 <script src="/assets/js/quiz.js" defer></script>
 <script src="/assets/js/scroll-line.js" defer></script>
+<script src="/assets/js/figma-home-selected.js" defer></script>
 <!-- Sienna Accessibility Widget -->
 <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@2.2.333/dist/sienna-accessibility.umd.js" integrity="sha384-0KH2WYpIKGviyNd2L73jN0B5O/d6vMdncUyRe/ZuE1f9wLaExDOAJE6OH5TQRtOQ" crossorigin="anonymous" defer></script>
 </body>

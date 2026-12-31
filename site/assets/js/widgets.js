@@ -91,16 +91,7 @@
     const backdrop = existing.querySelector('.qc-backdrop');
     const formBtn = doc.getElementById('qc-btn-scroll-form');
     const menu = existing.querySelector('.qc-menu');
-    const hideBtn = el('button', { type: 'button', class: 'qc-hide-btn', text: 'הסתרת כפתור הקשר' });
-    if (menu) { menu.inert = true; menu.appendChild(hideBtn); }
-    hideBtn.addEventListener('click', () => {
-      toggleMenu(false);
-      try { localStorage.setItem('qc_phone_widget_dismissed', 'true'); } catch (_) {}
-      existing.style.setProperty('display', 'none', 'important');
-      doc.documentElement.setAttribute('data-qc-dismissed', 'true');
-      const restore = doc.getElementById('restore-floating-widgets');
-      if (restore) { restore.focus(); restore.scrollIntoView({ block: 'center', behavior: 'auto' }); }
-    });
+    if (menu) menu.inert = true;
     const restoreBtn = doc.getElementById('restore-floating-widgets');
     if (restoreBtn) restoreBtn.addEventListener('click', () => { resetFloatingWidgets(); if (trigger) trigger.focus(); });
 

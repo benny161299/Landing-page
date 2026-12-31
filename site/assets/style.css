@@ -1116,6 +1116,8 @@ html.asw-image-tooltips img:not(.asw-menu img):not(.asw-widget img) {
   display: flex;
   flex-direction: column-reverse;
   align-items: flex-end;
+  /* הכרטיסים נצמדים לקצה הימני הפיזי של המסך, גם כשהעמוד ב-RTL */
+  direction: ltr;
   gap: 14px;
   opacity: 1;
   visibility: hidden;
@@ -1644,6 +1646,8 @@ html[data-asw-dismissed="true"] #asw-menu-btn {
   /* פינוי מקום לכפתורים הצפים (נגישות ויצירת קשר) בזמן שהבאנר מוצג */
   html.has-cookie-banner .asw-menu-btn { bottom: calc(170px + env(safe-area-inset-bottom, 0px)) !important; }
   html.has-cookie-banner .qc-trigger { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
+  /* הבאנר מרים את הכפתור ב-80px — מרימים איתו גם את התפריט כדי שלא יתנגשו */
+  html.has-cookie-banner .qc-menu { bottom: calc(226px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   #cookie-banner { animation: none; }
@@ -1712,5 +1716,4 @@ html[data-theme="dark"] .theme-toggle .sunRay { transform: scale(1); }
 [data-theme="dark"] .rev-stars { color: var(--brass-fill); }
 html.asw-stop-animations *, html.asw-stop-animations *::before, html.asw-stop-animations *::after { animation-play-state: paused !important; transition: none !important; scroll-behavior: auto !important; }
 .portrait img:not(.portrait-motion-ready) { transition: none; }
-.qc-hide-btn { font: inherit; padding: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--field-line); border-radius: 8px; cursor: pointer; }
 html[data-asw-dismissed="true"] .asw-widget, html[data-asw-dismissed="true"] .asw-menu-btn, html[data-asw-dismissed="true"] #asw-menu-btn { display: block !important; }
